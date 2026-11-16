@@ -210,7 +210,6 @@ body.lang-de span[data-lang="en"]{display:none}
       <button class="lb" id="btn-de" onclick="setLang('de')">DE</button>
     </div>
     <a href="#contact" class="nav-cta"><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span></a>
-    <button class="nav-lock" onclick="openPw()" aria-label="Admin">🔒</button>
   </div>
 </nav>
 
@@ -387,137 +386,10 @@ body.lang-de span[data-lang="en"]{display:none}
 <footer>
   <span>© 2026 Luxfox Limited (Hong Kong)</span>
   <div class="flinks">
-    <button class="lock-btn" onclick="openPw()" title="Admin">🔒</button>
     <a onclick="document.getElementById('imp').classList.add('open')" style="cursor:pointer"><span data-lang="en">Imprint</span><span data-lang="de">Impressum</span></a>
     <a href="mailto:peter@luxfox.net">peter@luxfox.net</a>
   </div>
 </footer>
-
-<!-- PW MODAL -->
-<div class="pw-modal" id="pw-modal" onclick="if(event.target===this)closePw()">
-  <div class="pw-box">
-    <h3 data-lang="en">🔒 Admin Access</h3>
-    <h3 data-lang="de">🔒 Admin-Zugang</h3>
-    <input class="pw-input" type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkPw()">
-    <div class="pw-err" id="pw-err"></div>
-    <div class="pw-btns">
-      <button class="pw-cancel" onclick="closePw()"><span data-lang="en">Cancel</span><span data-lang="de">Abbrechen</span></button>
-      <button class="pw-go" onclick="checkPw()"><span data-lang="en">Enter</span><span data-lang="de">Öffnen</span></button>
-    </div>
-  </div>
-</div>
-
-<!-- ADMIN PANEL -->
-<div class="adm-overlay" id="adm">
-  <div class="adm-inner">
-    <div class="adm-header">
-      <div class="adm-title">🦊 Luxfox Admin · <span id="adm-date"></span></div>
-      <button class="adm-close" onclick="closeAdm()">✕ Close</button>
-    </div>
-    <div class="adm-grid">
-
-      <!-- COCKPIT & TOOLS -->
-      <div class="adm-card">
-        <h3>🚀 Cockpit &amp; Tools</h3>
-        <div class="adm-row"><span class="adm-key">Projekt-Cockpit</span><span class="adm-val"><a href="https://app.notion.com/p/efcd237b89b0499cb013d9433d318d34" target="_blank" rel="noopener">Notion öffnen →</a></span></div>
-        <div class="adm-row"><span class="adm-key">E-Mail &amp; DNS</span><span class="adm-val"><a href="https://app.notion.com/p/377e0f028e3e8128a6b8ee17d424d8a4" target="_blank" rel="noopener">Anleitung →</a></span></div>
-        <div class="adm-row"><span class="adm-key">App-Pakete &amp; Keys</span><span class="adm-val"><a href="https://app.notion.com/p/377e0f028e3e818eb6aaf49f59eea946" target="_blank" rel="noopener">Notion →</a></span></div>
-        <div class="adm-row"><span class="adm-key">Drive-Ordner</span><span class="adm-val"><a href="https://drive.google.com/drive/folders/1stwZ9oSlKbttjuLmS76sfUE-_j79S_NI" target="_blank" rel="noopener">Pakete &amp; Keystore →</a></span></div>
-        <div class="adm-sep"></div>
-        <div class="adm-row"><span class="adm-key">Web-App (live)</span><span class="adm-val"><a href="app.html" target="_blank" rel="noopener">luxfox.net/app →</a></span></div>
-      </div>
-
-      <!-- NIR -->
-      <div class="adm-card">
-        <h3>☀ NIR Lamps</h3>
-        <div class="adm-row"><span class="adm-key">Status</span><span class="adm-val"><span class="badge badge-wait">Awaiting replies</span></span></div>
-        <div class="adm-sep"></div>
-        <div class="adm-row"><span class="adm-key">Cavlon</span><span class="adm-val"><a href="mailto:Linda@szcavlon.com">Linda@szcavlon.com</a> — Favorit</span></div>
-        <div class="adm-row"><span class="adm-key">ShineNova</span><span class="adm-val"><a href="mailto:info@lighttherapyhome.com">info@lighttherapyhome.com</a></span></div>
-        <div class="adm-row"><span class="adm-key">IDEATHERAPY</span><span class="adm-val"><a href="mailto:sales1@ideatherapy.com">sales1@ideatherapy.com</a></span></div>
-        <div class="adm-sep"></div>
-        <ul class="adm-todo">
-          <li>Antworten vergleichen: EN 62471 + TÜV/SGS/Intertek Berichte prüfen</li>
-          <li>Muster bestellen (1–2 Stück, 660nm+850nm)</li>
-          <li>OEM-Anfrage: Luxfox-Logo, DE-Anleitung, Verpackungsdesign</li>
-          <li>CE (LVD+EMV+RoHS+EN62471) + WEEE + LUCID einleiten</li>
-          <li>Amazon Seller Central für Luxfox Limited einrichten</li>
-        </ul>
-      </div>
-
-      <!-- 100BLEND -->
-      <div class="adm-card">
-        <h3>🥤 100blend</h3>
-        <div class="adm-row"><span class="adm-key">Website</span><span class="adm-val"><a href="https://100blend.com" target="_blank">100blend.com</a> <span class="badge badge-ok">Live</span></span></div>
-        <div class="adm-row"><span class="adm-key">GitHub</span><span class="adm-val"><a href="https://github.com/peterknauf1967-tech/100blend" target="_blank">peterknauf1967-tech/100blend</a></span></div>
-        <div class="adm-sep"></div>
-        <div class="adm-row"><span class="adm-key">Nafoods</span><span class="adm-val"><a href="mailto:sales@nafoods.com">sales@nafoods.com</a> <span class="badge badge-wait">Sent</span></span></div>
-        <div class="adm-row"><span class="adm-key">Lavifood</span><span class="adm-val"><a href="mailto:info@lavifood.com">info@lavifood.com</a> <span class="badge badge-wait">Sent</span></span></div>
-        <div class="adm-row"><span class="adm-key">Antesco</span><span class="adm-val"><a href="mailto:antesco@antesco.com">antesco@antesco.com</a> <span class="badge badge-wait">Sent</span></span></div>
-        <div class="adm-sep"></div>
-        <ul class="adm-todo">
-          <li>IQF-Antworten abwarten → Fruchtpreise in Kalkulation einsetzen</li>
-          <li>Master-Franchisenehmer Vietnam suchen → HCMC</li>
-          <li>Franchisevertrag mit VN-Anwalt finalisieren (MoIT)</li>
-          <li>Markenschutz Vietnam beantragen</li>
-          <li class="done">3 Pakete kalkuliert (Starter/Standard/Premium)</li>
-          <li class="done">Rezeptur-% + Milchsorten finalisiert</li>
-        </ul>
-      </div>
-
-      <!-- APP -->
-      <div class="adm-card">
-        <h3>📱 Expat App</h3>
-        <div class="adm-row"><span class="adm-key">Web-App (PWA)</span><span class="adm-val"><a href="app.html" target="_blank">luxfox.net/app</a> <span class="badge badge-ok">Live</span></span></div>
-        <div class="adm-row"><span class="adm-key">App Status</span><span class="adm-val"><span class="badge badge-ok">Läuft auf Smartphone</span></span></div>
-        <div class="adm-row"><span class="adm-key">App Store</span><span class="adm-val"><span class="badge badge-open">Noch nicht veröffentlicht</span></span></div>
-        <div class="adm-sep"></div>
-        <div class="adm-row"><span class="adm-key">Wise Affiliate</span><span class="adm-val"><span class="badge badge-ok">Genehmigt</span> — ~$50/Neukunde</span></div>
-        <div class="adm-row"><span class="adm-key">Partnerize</span><span class="adm-val"><a href="https://console.partnerize.com" target="_blank">console.partnerize.com</a></span></div>
-        <div class="adm-row"><span class="adm-key">Wise Support</span><span class="adm-val"><a href="mailto:partnerwise@wise.com">partnerwise@wise.com</a></span></div>
-        <div class="adm-sep"></div>
-        <div class="adm-row"><span class="adm-key">NordVPN</span><span class="adm-val">100% Provision 1-Monat, 40% Jahres</span></div>
-        <div class="adm-row"><span class="adm-key">Airalo eSIM</span><span class="adm-val">200+ Länder, % Provision</span></div>
-        <div class="adm-row"><span class="adm-key">eSIMo</span><span class="adm-val">Neu 2026, Impact.com — wenig Konkurrenz</span></div>
-        <div class="adm-row"><span class="adm-key">Revolut</span><span class="adm-val">$10–50/Signup — Impact.com</span></div>
-        <div class="adm-row"><span class="adm-key">Pacific Prime</span><span class="adm-val"><a href="mailto:Thomas.ebbs@pacificprime.com">Thomas.ebbs@pacificprime.com</a></span></div>
-        <div class="adm-sep"></div>
-        <ul class="adm-todo">
-          <li>Tracking-Link bei Partnerize holen (EUR-Kampagne)</li>
-          <li>Wise-Affiliate-Link in app.html einbauen (PARTNERS-Array, url ersetzen)</li>
-          <li>Google Play Store: App veröffentlichen</li>
-          <li>Apple App Store: App veröffentlichen</li>
-          <li>NordVPN, Airalo, Revolut Affiliate-Programme beantragen</li>
-        </ul>
-      </div>
-
-      <!-- LUXFOX LIMITED -->
-      <div class="adm-card">
-        <h3>🏢 Luxfox Limited HK</h3>
-        <div class="adm-row"><span class="adm-key">Gründung</span><span class="adm-val"><span class="badge badge-wait">Läuft bei Osome</span></span></div>
-        <div class="adm-row"><span class="adm-key">Osome App</span><span class="adm-val"><a href="https://my.osome.com" target="_blank">my.osome.com</a></span></div>
-        <div class="adm-row"><span class="adm-key">Aby Gunawan</span><span class="adm-val"><a href="mailto:aby.gunawan@osome.com">aby.gunawan@osome.com</a></span></div>
-        <div class="adm-row"><span class="adm-key">Joshua Ven</span><span class="adm-val"><a href="mailto:joshua.bongbonga@osome.com">joshua.bongbonga@osome.com</a></span></div>
-        <div class="adm-row"><span class="adm-key">Bank (Favorit)</span><span class="adm-val">WorldFirst — nach Gründung</span></div>
-        <div class="adm-row"><span class="adm-key">Backup Bank</span><span class="adm-val">Aspire (Osome)</span></div>
-        <div class="adm-sep"></div>
-        <ul class="adm-todo">
-          <li>Certificate of Incorporation empfangen &amp; speichern</li>
-          <li>WorldFirst Konto beantragen (worldfirst.com)</li>
-          <li>Stammkapital HKD 10.000 einzahlen</li>
-          <li>Director's Loan Agreement (~EUR 20.000) anfordern</li>
-          <li>§138 AO Meldung beim BZSt (bis 31.12.2026)</li>
-          <li>EORI-Nummer beantragen (zoll.de)</li>
-          <li>USt / OSS-Registrierung EU (via Hellotax)</li>
-          <li class="done">peter@luxfox.net eingerichtet ✓</li>
-          <li class="done">luxfox.net live (GitHub Pages) ✓</li>
-          <li class="done">100blend.com live (GitHub Pages) ✓</li>
-        </ul>
-      </div>
-
-    </div><!-- /adm-grid -->
-  </div>
-</div>
 
 <!-- IMPRINT -->
 <div class="imp-overlay" id="imp" onclick="if(event.target===this)this.classList.remove('open')">
@@ -544,20 +416,6 @@ const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.targe
 document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
 
 
-// PW (obfuscated — personal use only)
-const _k=atob('THV4Zm94MjAyNiE='); // Luxfox2026!
-function openPw(){document.getElementById('pw-modal').classList.add('open');setTimeout(()=>document.getElementById('pw-input').focus(),150)}
-function closePw(){document.getElementById('pw-modal').classList.remove('open');document.getElementById('pw-input').value='';document.getElementById('pw-err').textContent=''}
-function checkPw(){
-  const v=document.getElementById('pw-input').value;
-  if(v===_k){closePw();openAdm()}
-  else{document.getElementById('pw-err').textContent='Wrong password';document.getElementById('pw-input').value='';document.getElementById('pw-input').focus()}
-}
-function openAdm(){
-  document.getElementById('adm-date').textContent=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
-  document.getElementById('adm').classList.add('open');
-}
-function closeAdm(){document.getElementById('adm').classList.remove('open')}
 </script>
 </body>
 </html>
