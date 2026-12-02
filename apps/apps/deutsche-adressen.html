@@ -1,7 +1,7 @@
 ﻿<!doctype html><html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d9488">
-<title>Deutsche Adressen Pattaya – Bäcker, Ärzte, Visa & Co. auf der Karte</title>
-<meta name="description" content="Kuratierte Karte für Deutsche in Pattaya: Bäckereien mit echtem Brot, deutsche Restaurants, Supermärkte, deutschsprachige Ärzte, Visa-Agenten, Versicherungen, Transporte nach Deutschland.">
+<title>Deutsche Adressen Thailand (Udon Thani & Pattaya) – Restaurants, Ärzte, Visa & Co.</title>
+<meta name="description" content="Kuratierte Karte für Deutsche in Udon Thani und Pattaya: Bäckereien mit echtem Brot, deutsche Restaurants, Supermärkte, deutschsprachige Ärzte, Visa-Agenten, Versicherungen, Transporte nach Deutschland.">
 <link rel="stylesheet" href="../shared/shared.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -24,10 +24,11 @@
 .leaflet-container{font:inherit}
 .hinweis-klein{font-size:12px;color:var(--muted);margin-top:6px}
 </style></head><body>
-<header class="app"><a class="home" href="../index.html">←</a><h1>🇩🇪 Deutsche Adressen</h1><p>Pattaya · Jomtien · Naklua — von Deutschen empfohlen</p></header>
+<header class="app"><a class="home" href="../index.html">←</a><h1>🇩🇪 Deutsche Adressen</h1><p id="untertitel">von Deutschen empfohlen</p></header>
 <div class="wrap"><main>
 
 <div class="card" style="padding:12px">
+  <div class="chips" id="staedte"></div>
   <div class="chips" id="chips"></div>
   <input id="suche" type="search" placeholder="🔍 Suchen: Name, Stichwort (z. B. Schwarzbrot, Zahnarzt) …" oninput="update()">
 </div>
@@ -46,11 +47,11 @@
 <div class="card" id="melden">
   <b>➕ Du kennst einen Ort, der hier fehlt?</b>
   <p style="font-size:14px">Schwarmwissen macht diese Karte besser: Schick uns Name, Lage (am besten ein Google-Maps-Link) und was dort deutsch/empfehlenswert ist. Wir prüfen jeden Hinweis, bevor er auf die Karte kommt — so bleibt die Liste verlässlich.</p>
-  <a class="btn" href="mailto:info@luxfox.net?subject=Neuer%20Ort%20f%C3%BCr%20Deutsche%20Adressen%20Pattaya&body=Name%20des%20Ortes%3A%0AKategorie%20(B%C3%A4ckerei%2FRestaurant%2FSupermarkt%2FArzt%2FVisa%2FVersicherung%2FTransport%2FVerein)%3A%0AGoogle-Maps-Link%20oder%20Adresse%3A%0A%C3%96ffnungszeiten%3A%0AWas%20ist%20dort%20deutsch%2Fempfehlenswert%3F%3A%0A">✉️ Ort melden</a>
+  <a class="btn" href="mailto:info@luxfox.net?subject=Neuer%20Ort%20f%C3%BCr%20Deutsche%20Adressen%20Thailand&body=Name%20des%20Ortes%3A%0AKategorie%20(B%C3%A4ckerei%2FRestaurant%2FSupermarkt%2FArzt%2FVisa%2FVersicherung%2FTransport%2FVerein)%3A%0AGoogle-Maps-Link%20oder%20Adresse%3A%0A%C3%96ffnungszeiten%3A%0AWas%20ist%20dort%20deutsch%2Fempfehlenswert%3F%3A%0A">✉️ Ort melden</a>
   <p class="hinweis-klein">Auch Korrekturen melden — z. B. wenn ein Ort geschlossen hat oder umgezogen ist.</p>
 </div>
 
-<p class="muted" style="text-align:center;margin:20px 0">Deutsche Adressen Pattaya · Version 1.0 · Alle Angaben ohne Gewähr — Öffnungszeiten können sich ändern.</p>
+<p class="muted" style="text-align:center;margin:20px 0">Deutsche Adressen Thailand · Version 2.0 (Udon Thani neu, Stand 12/2026) · Alle Angaben ohne Gewähr — Öffnungszeiten können sich ändern.</p>
 
 </main></div>
 <script src="../shared/config.js"></script><script src="../shared/shared.js"></script>
@@ -71,6 +72,17 @@ var KAT={
 
 /* ---------- Daten (kuratiert, Stand 10.07.2026; Meldungen via ➕ Ort melden) ---------- */
 var ORTE=[
+/* ===== Udon Thani & Isan (neu, Stand 12/2026; Lage „ungefähr" = bitte vor Ort prüfen) ===== */
+{"id":"ud-immigration","stadt":"udon","name":"Immigration Office Udon Thani","kategorie":"visa","adresse":"345 Moo 6, Ban Lueam (Richtung Nong Khai)","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":"Mo–Fr (vorher telefonisch prüfen)","telefon":"042 249 982","beschreibung":"Visumverlängerung (+30 Tage, 1.900 THB), 90-Tage-Meldung, Re-Entry-Permit. Früh kommen, Kopien mitbringen."},
+{"id":"ud-bkk-hospital","stadt":"udon","name":"Bangkok Hospital Udon","kategorie":"arzt","adresse":"111 Prajak Sillapakom Road (nahe Nutty Park)","lat":17.4105,"lng":102.7995,"genauigkeit":"ungefähr","oeffnungszeiten":"24/7 Notaufnahme","telefon":"042 343 111","beschreibung":"Privatklinik der BDMS-Gruppe, 180 Betten, internationale Patientenbetreuung (Englisch). Rechnet mit vielen Auslandsversicherern direkt ab."},
+{"id":"ud-aek","stadt":"udon","name":"AEK Udon International Hospital","kategorie":"arzt","adresse":"555/5 Phosri Road (südlich UD Town)","lat":17.4078,"lng":102.7905,"genauigkeit":"ungefähr","oeffnungszeiten":"24/7","telefon":"042 342 555","beschreibung":"Großes Privatkrankenhaus mit Kardiologie, Innerer Medizin u. v. m.; Englisch sprechende Patientenbetreuung."},
+{"id":"ud-wattana","stadt":"udon","name":"North Eastern Wattana Hospital","kategorie":"arzt","adresse":"70/7-8 Suppakitjunya Road","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":"24/7","telefon":"042 325 999","beschreibung":"Privatkrankenhaus, günstiger als Bangkok Hospital – gut für Routineuntersuchungen."},
+{"id":"ud-thai-house","stadt":"udon","name":"Udon Thai House","kategorie":"restaurant","adresse":"119/10 Moo 2 (nahe Big C)","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":"So ab 11:00 Treffpunkt der Udon-Schweizer","telefon":null,"beschreibung":"Hotel-Restaurant mit Schweizer Inhaber, deutsche/schweizerische und Thai-Küche, Pool. Sonntags deutschsprachiger Treff."},
+{"id":"ud-zur-pfalz","stadt":"udon","name":"Zur Pfalz","kategorie":"restaurant","adresse":"Udon Thani Stadt","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":null,"telefon":null,"beschreibung":"Deutsche Hausmannskost und Frühstück, ruhig, einfache Einrichtung."},
+{"id":"ud-schweine-dieter","stadt":"udon","name":"Schweine Dieter","kategorie":"restaurant","adresse":"Udon Thani Stadt","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":null,"telefon":null,"beschreibung":"Deutsche Küche, u. a. Rindergulasch und Schweinebraten."},
+{"id":"ud-good-everything","stadt":"udon","name":"Good Everything","kategorie":"restaurant","adresse":"43/2 Porniyom Road, Ban Lueam","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":null,"telefon":null,"beschreibung":"Seit 2003, Udons erstes Café – heute europäische Küche, im Michelin Guide gelistet."},
+{"id":"ud-villa-market","stadt":"udon","name":"Villa Market (UD Town)","kategorie":"supermarkt","adresse":"UD Town, Thongyai Road (am Bahnhof)","lat":17.4118,"lng":102.7985,"genauigkeit":"ungefähr","oeffnungszeiten":null,"telefon":null,"beschreibung":"Importware: deutsches Brot/Wurst/Käse (Sortiment wechselt), Müsli, Senf, Sauerkraut."},
+{"id":"ud-german-bakery-nk","stadt":"udon","name":"German Bakery Nong Khai (Rudi)","kategorie":"baeckerei","adresse":"Nong Khai, nahe Mekong-Promenade (ca. 55 km von Udon)","lat":null,"lng":null,"genauigkeit":null,"oeffnungszeiten":null,"telefon":null,"beschreibung":"Brot, Wurst, Kuchen und Kaffee – lohnt sich als Stopp beim Visarun über die Freundschaftsbrücke."},
 /* Bäckereien */
 {"id":"back-fabrik","name":"Back Fabrik","kategorie":"baeckerei","adresse":"350/76-78 Moo 12, Jomtien Second Road","lat":12.8904,"lng":100.8793,"genauigkeit":"genau","oeffnungszeiten":"täglich 07:30–18:30","telefon":"+66 92 412 3234","beschreibung":"Deutsche Bäckerei mit Restaurant — täglich frisches Brot, Brötchen, Wurst-Theke, deutsches Frühstück.","quelle":"https://www.tripadvisor.com/Restaurant_Review-g293919-d6975861"},
 {"id":"german-fresh-bakery","name":"German Fresh Bakery","kategorie":"baeckerei","adresse":"315/56 Thepprasit Road (vor der Thappraya Road)","lat":12.8905,"lng":100.8775,"genauigkeit":"ungefähr","oeffnungszeiten":"täglich 08:00–20:00","telefon":"+66 38 303 903","beschreibung":"Traditionsbäckerei — Brote und Brötchen täglich frisch, ausschließlich mit Sauerteig; Kuchen und Torten.","quelle":"https://der-farang.com/de/pages/german-fresh-bakery"},
@@ -148,7 +160,19 @@ var ORTE=[
 ];
 
 /* ---------- Karte ---------- */
-var map=L.map('map',{zoomControl:true}).setView([12.9236,100.8825],13); /* Pattaya Zentrum */
+var STAEDTE={udon:{n:'Udon Thani',i:'🏞️',c:[17.4138,102.7870],z:13,t:'Udon Thani · Nong Khai · Isan'},pattaya:{n:'Pattaya',i:'🏖️',c:[12.9236,100.8825],z:13,t:'Pattaya · Jomtien · Naklua'}};
+ORTE.forEach(function(o){ if(!o.stadt) o.stadt='pattaya'; });
+var aktiveStadt='udon'; try{ var gs=localStorage.getItem('ds_stadt'); if(gs&&STAEDTE[gs]) aktiveStadt=gs; }catch(e){}
+var map=L.map('map',{zoomControl:true}).setView(STAEDTE[aktiveStadt].c,STAEDTE[aktiveStadt].z);
+function baueStaedte(){
+  var h='';
+  Object.keys(STAEDTE).forEach(function(k){ var n=ORTE.filter(function(o){return o.stadt===k}).length;
+    h+='<button class="chip'+(k===aktiveStadt?' on':'')+'" onclick="setStadt(\''+k+'\')">'+STAEDTE[k].i+' '+STAEDTE[k].n+' ('+n+')</button>'; });
+  document.getElementById('staedte').innerHTML=h;
+  document.getElementById('untertitel').textContent=STAEDTE[aktiveStadt].t+' — von Deutschen empfohlen';
+}
+function setStadt(k){ aktiveStadt=k; try{localStorage.setItem('ds_stadt',k);}catch(e){}
+  aktiveKat='alle'; map.setView(STAEDTE[k].c,STAEDTE[k].z); baueStaedte(); baueChips(); update(); }
 /* Deutscher OSM-Stil: Straßen-/Ortsnamen in lateinischer Schrift statt Thai */
 L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
   maxZoom:19, attribution:'© OpenStreetMap (DE)'
@@ -162,7 +186,7 @@ function icon(kat){
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
 function gmapsLink(o){
   if(o.lat!=null && o.lng!=null) return 'https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng;
-  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.name+' Pattaya');
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.name+' '+(STAEDTE[o.stadt]||STAEDTE.pattaya).n);
 }
 function popupHtml(o){
   var k=KAT[o.kategorie]||{n:o.kategorie,i:'📌'};
@@ -179,9 +203,9 @@ function popupHtml(o){
 
 /* ---------- Filter-Chips ---------- */
 function baueChips(){
-  var counts={};
-  ORTE.forEach(function(o){ counts[o.kategorie]=(counts[o.kategorie]||0)+1; });
-  var h='<button class="chip on" data-k="alle" onclick="setKat(\'alle\',this)">Alle ('+ORTE.length+')</button>';
+  var counts={},n=0;
+  ORTE.forEach(function(o){ if(o.stadt!==aktiveStadt) return; n++; counts[o.kategorie]=(counts[o.kategorie]||0)+1; });
+  var h='<button class="chip on" data-k="alle" onclick="setKat(\'alle\',this)">Alle ('+n+')</button>';
   Object.keys(KAT).forEach(function(k){
     if(!counts[k]) return;
     h+='<button class="chip" data-k="'+k+'" onclick="setKat(\''+k+'\',this)">'+KAT[k].i+' '+KAT[k].n+' ('+counts[k]+')</button>';
@@ -190,7 +214,7 @@ function baueChips(){
 }
 function setKat(k,btn){
   aktiveKat=k;
-  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+  document.querySelectorAll('#chips .chip').forEach(function(c){c.classList.remove('on')});
   btn.classList.add('on');
   update();
 }
@@ -201,6 +225,7 @@ function update(){
   var q=(document.getElementById('suche').value||'').toLowerCase().trim();
   markerLayer.clearLayers(); markerById={};
   var sichtbar=ORTE.filter(function(o){
+    if(o.stadt!==aktiveStadt) return false;
     if(aktiveKat!=='alle' && o.kategorie!==aktiveKat) return false;
     if(q){ var blob=(o.name+' '+(o.beschreibung||'')+' '+(o.adresse||'')+' '+(KAT[o.kategorie]||{}).n).toLowerCase();
       if(blob.indexOf(q)===-1) return false; }
@@ -250,7 +275,7 @@ function meinStandort(){
   },function(){ alert('Standort nicht verfügbar — bitte Standortfreigabe im Browser erlauben.'); },{enableHighAccuracy:true,timeout:10000});
 }
 
-baueChips(); update();
+baueStaedte(); baueChips(); update();
 injectBlend('main'); injectFooter();
 </script>
 </body></html>

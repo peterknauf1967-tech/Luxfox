@@ -8,8 +8,9 @@
 <div class="card">
   <label>Region</label>
   <select id="reg" onchange="render()">
+    <option value="th_isan" selected>Thailand Isan (Udon Thani/Khon Kaen/Nong Khai)</option>
     <option value="th_n">Thailand Nord (Chiang Mai)</option>
-    <option value="th_bkk">Thailand Mitte (Bangkok/Pattaya)</option>
+    <option value="th_bkk">Thailand Mitte & Ost (Bangkok/Pattaya)</option>
     <option value="th_s">Thailand Süd (Phuket/Krabi)</option>
     <option value="vn">Vietnam (Mitte/Süd)</option>
     <option value="kh">Kambodscha</option>
@@ -17,22 +18,33 @@
   </select>
 </div>
 <div id="out"></div>
-<div class="note">Klima-Richtwerte. „🌞 trocken" = beste Reisezeit, „🌧️ Regenzeit" = Monsun (kurze, heftige Schauer), „🔥 heiß".</div>
+<div class="note">Klima-Richtwerte. „🌞 trocken" = beste Reisezeit, „🌧️ Regenzeit" = Monsun (kurze, heftige Schauer), „🔥 heiß", „🧥 kühle Nächte".</div>
 </main></div>
 <script src="../shared/config.js"></script><script src="../shared/shared.js"></script>
 <script>
 var M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+var S='🌞',H='🔥',R='🌧️',K='🧥';
+/* Arrays statt Emoji-Strings: s[i] auf Strings zerschnitt Emojis (Surrogat-Paare) */
 var data={
- th_n:"🌞🌞🔥🔥🌧️🌧️🌧️🌧️🌧️🌧️🌞🌞",
- th_bkk:"🌞🌞🔥🔥🌧️🌧️🌧️🌧️🌧️🌧️🌞🌞",
- th_s:"🌞🌞🌞🌞🌧️🌧️🌧️🌧️🌧️🌧️🌧️🌞",
- vn:"🌞🌞🌞🌞🌧️🌧️🌧️🌧️🌧️🌧️🌧️🌞",
- kh:"🌞🌞🔥🔥🌧️🌧️🌧️🌧️🌧️🌧️🌞🌞",
- la:"🌞🌞🔥🔥🌧️🌧️🌧️🌧️🌧️🌞🌞🌞"};
-function render(){var s=data[document.getElementById('reg').value];
+ th_isan:[K,S,H,H,R,R,R,R,R,S,S,K],
+ th_n:[K,S,H,H,R,R,R,R,R,R,S,K],
+ th_bkk:[S,S,H,H,R,R,R,R,R,R,S,S],
+ th_s:[S,S,S,S,R,R,R,R,R,R,R,S],
+ vn:[S,S,S,S,R,R,R,R,R,R,R,S],
+ kh:[S,S,H,H,R,R,R,R,R,R,S,S],
+ la:[K,S,H,H,R,R,R,R,R,S,S,K]};
+var tipp={
+ th_isan:'Isan: Dez–Jan nachts oft unter 15 °C (Jacke!), März–April bis 40 °C, Regen am stärksten Aug–Sep. Beste Zeit für Ausflüge (Rotes Lotusmeer Udon): Dez–Feb.',
+ th_n:'Nord: Feb–April Rauch-/Smogsaison (Brandrodung) – Luftqualität checken.',
+ th_bkk:'Mitte/Ost: Okt kann Überschwemmungen bringen; Pattaya hat kürzere Regenphase als Bangkok.',
+ th_s:'Andamanen-Seite (Phuket/Krabi) Mai–Okt rau; Golfseite (Koh Samui) regnet v. a. Okt–Dez.',
+ vn:'Mittelvietnam (Hoi An/Da Nang) hat Regen v. a. Sep–Dez, Süden (HCMC) Mai–Nov.',
+ kh:'Kambodscha: wie Thailand Mitte, Nov–Feb angenehm.',
+ la:'Laos: Visarun Vientiane ganzjährig machbar; Mai–Sep teils überflutete Nebenstraßen.'};
+function render(){var k=document.getElementById('reg').value,s=data[k];
   var h='<div class="card">';
   for(var i=0;i<12;i++){h+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee"><span>'+M[i]+'</span><span style="font-size:18px">'+s[i]+'</span></div>';}
-  h+='</div>';document.getElementById('out').innerHTML=h;}
+  h+='<p style="font-size:14px;margin:10px 0 0">💡 '+tipp[k]+'</p></div>';document.getElementById('out').innerHTML=h;}
 render();injectBlend('main');injectFooter();
 </script>
 </body></html>

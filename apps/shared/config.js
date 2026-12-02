@@ -73,7 +73,7 @@ window.DS_CONFIG = {
     },
     spezial: [
       /* Beispiel:
-      { datum:"2026-08-01", emoji:"🎉", titel:"Neueröffnung 100blend Pattaya", text:"Eröffnungswoche: Gratis-Topping", cta:"Hinkommen →", url:"https://100blend.com" }
+      { datum:"2026-08-01", emoji:"🎉", titel:"Aktion Udon Thani", text:"Eröffnungswoche: Gratis-Topping", cta:"Hinkommen →", url:"https://100blend.com" }
       */
     ]
   },
