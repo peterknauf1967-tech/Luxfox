@@ -13,7 +13,7 @@
   <label>Visum-Typ</label>
   <select id="typ" onchange="calc()">
     <option value="30">Visafrei / Visa Exemption (30 Tage)</option>
-    <option value="30">Touristenvisa-Verlängerung</option>
+    <option value="e30">Verlängerung +30 Tage (Startdatum = bisheriges Ablaufdatum)</option>
     <option value="180">DTV (Destination Thailand Visa)</option>
     <option value="0">Anderes / manuell</option>
   </select>
@@ -50,22 +50,28 @@
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function fmt(d){return d.toLocaleDateString('de-DE');}
 function calc(){
-  var typ=parseInt(document.getElementById('typ').value);
+  var v=document.getElementById('typ').value, verl=v.charAt(0)==='e', typ=parseInt(verl?v.slice(1):v);
   var s=document.getElementById('start').value;
   var manEnd=document.getElementById('ende').value;
   var end=null;
+  /* Thai-Zählweise: Einreisetag = Tag 1 → letzter erlaubter Tag = Einreise + (Tage − 1).
+     Verlängerung: +30 Tage ab bisherigem Ablaufdatum. */
   if(manEnd)end=new Date(manEnd);
-  else if(s&&typ>0)end=addDays(s,typ);
+  else if(s&&typ>0)end=addDays(s,verl?typ:typ-1);
   var dEl=document.getElementById('days'),st=document.getElementById('status');
   if(end){
-    var diff=Math.ceil((end-new Date())/86400000);
+    var heute=new Date();heute.setHours(0,0,0,0);
+    var diff=Math.round((new Date(end.getFullYear(),end.getMonth(),end.getDate())-heute)/86400000);
     dEl.textContent=diff;
-    if(diff<0){dEl.style.color='#dc2626';st.innerHTML='<span class="pill warn">überfällig – '+fmt(end)+'</span>';}
-    else if(diff<=7){dEl.style.color='#dc2626';st.innerHTML='<span class="pill warn">bald fällig · '+fmt(end)+'</span>';}
-    else{dEl.style.color='#0f766e';st.innerHTML='<span class="pill ok">Ablauf '+fmt(end)+'</span>';}
+    if(diff<0){dEl.style.color='#dc2626';st.innerHTML='<span class="pill warn">überfällig seit '+fmt(end)+' – 500 THB pro Tag Strafe</span>';}
+    else if(diff<=7){dEl.style.color='#dc2626';st.innerHTML='<span class="pill warn">bald fällig · letzter Tag '+fmt(end)+'</span>';}
+    else{dEl.style.color='#0f766e';st.innerHTML='<span class="pill ok">letzter erlaubter Tag: '+fmt(end)+'</span>';}
   } else {dEl.textContent='—';st.textContent='';}
-  // TM47: 90 Tage ab Einreise
-  document.getElementById('tm47').textContent = s? fmt(addDays(s,90)) : '—';
+  /* TM47 nur nötig, wenn man länger als 90 Tage am Stück bleibt */
+  var tm=document.getElementById('tm47');
+  if(!s){tm.textContent='—';}
+  else if(typ>0 && typ<=90 && !manEnd){tm.textContent='nicht nötig';tm.title='Aufenthalt unter 90 Tagen';}
+  else{var d=addDays(s,89);tm.textContent=fmt(d);tm.title='Zeitfenster: 15 Tage vorher bis 7 Tage danach';}
 }
 // Visa-Agentur (Affiliate-Platzhalter): aktiv sobald Partner genehmigt
 document.getElementById('agenturbtn').innerHTML = affBtn('visaagentur','Visa-Service-Partner finden');
