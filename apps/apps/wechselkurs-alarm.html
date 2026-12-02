@@ -28,7 +28,7 @@ function check(){var z=parseFloat(document.getElementById('ziel').value);var s=d
   else s.innerHTML='<span class="pill warn">noch nicht – fehlen '+(z-cur).toFixed(2)+' THB</span>';}
 function save(){dsSave('kursziel',document.getElementById('ziel').value);check();}
 function load(){document.getElementById('stand').textContent='lade…';
-  fetch('https://api.frankfurter.app/latest?from=EUR&to=THB').then(function(r){return r.json();}).then(function(d){
+  fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=THB').then(function(r){return r.json();}).then(function(d){
     cur=d.rates.THB;document.getElementById('now').textContent=cur.toFixed(2)+' ฿';
     document.getElementById('stand').textContent='Stand: '+d.date;check();
   }).catch(function(){document.getElementById('now').textContent='offline';document.getElementById('stand').textContent='keine Verbindung';});}
