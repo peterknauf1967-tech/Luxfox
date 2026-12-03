@@ -81,13 +81,14 @@ test('Ersatzquelle springt ein; ganz ohne Kurs gekennzeichneter Richtwert', asyn
   await expect(page.locator('#stand')).toHaveText('Richtwert vom 02.12.2026 · noch kein Kurs geladen');
 });
 
-test('Echte Kurs-API liefert einen Kurs', async ({ page }) => {
-  const antwort = page.waitForResponse(r => FRANK.test(r.url()));
+test('Echte Kurs-API liefert einen Kurs (Frankfurter, sonst Ersatzquelle)', async ({ page }) => {
+  // Angezeigt werden muss genau der Kurs der Quelle, die wirklich geantwortet hat
+  const antwort = page.waitForResponse(r => (FRANK.test(r.url()) || ERAPI.test(r.url())) && r.ok());
   await page.goto('/app-neu/');
-  const j = await (await antwort).json();
+  const r = await antwort, j = await r.json();
   await expect(page.locator('#kurs')).toHaveText('1 € = ' + j.rates.THB.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ฿');
   await expect(page.locator('#stand')).toHaveText(/ Uhr$/);
-  console.log('   ', await page.locator('#kurs').textContent(), '|', await page.locator('#stand').textContent());
+  console.log('   ', new URL(r.url()).host, '|', await page.locator('#kurs').textContent(), '|', await page.locator('#stand').textContent());
 });
 
 test('412 px und 360 px ohne horizontales Scrollen, große Zahlen passen', async ({ page, context }) => {
