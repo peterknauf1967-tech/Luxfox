@@ -10,7 +10,7 @@
 window.DS_CONFIG = {
 
   /* ---- 0. VERSION (bei jeder Änderung hochzählen) ---- */
-  version: "2.0.3 · 08.08.2026",
+  version: "2.1.0 · 03.12.2026",
 
   /* ---- 1. FIRMENDATEN (für Impressum) ---- */
   firma: {
@@ -63,11 +63,11 @@ window.DS_CONFIG = {
   angebot: {
     aktiv: true,
     wochenplan: {
-      1: { emoji:"🥭", titel:"Smoothie des Tages: Mango Sunrise", text:"100blend · 100 % natürlich · 60 THB", cta:"100blend entdecken →", url:"https://100blend.com" },
+      1: { emoji:"📱", titel:"Mobiles Internet in Thailand", text:"eSIM statt SIM-Karten-Laden – 10 % Rabatt mit Code special10.", cta:"Saily ansehen →", affKey:"saily" },
       2: { emoji:"🛡️", titel:"Sicher surfen in Thailand", text:"Öffentliches WLAN? Mit VPN bist du geschützt.", cta:"NordVPN ansehen →", affKey:"nordvpn" },
-      3: { emoji:"🥥", titel:"Smoothie des Tages: Coco Fresh", text:"100blend · kein Pulver, kein Zuckerzusatz", cta:"100blend entdecken →", url:"https://100blend.com" },
+      3: { emoji:"✅", titel:"Auswandern ohne Lücken", text:"Die Checkliste für Thailand – Schritt für Schritt abhaken.", cta:"Checkliste öffnen →", url:"auswanderer-checkliste.html" },
       4: { emoji:"🏥", titel:"Krankenversicherung ab 1 Monat", text:"SafetyWing – monatlich kündbar, für Nomaden & Expats.", cta:"Angebot ansehen →", affKey:"safetywing" },
-      5: { emoji:"🍓", titel:"Smoothie des Tages: Berry Boost", text:"100blend · Zucker-Ampel: GRÜN", cta:"100blend entdecken →", url:"https://100blend.com" },
+      5: { emoji:"🛂", titel:"Visum im Blick", text:"90-Tage-Meldung und Ablaufdatum nie mehr verpassen.", cta:"Visum-Tracker öffnen →", url:"visum-tracker.html" },
       6: { emoji:"🇩🇪", titel:"Deutsche Adressen in Thailand", text:"Bäcker, Ärzte, Visa-Hilfe – auf einer Karte.", cta:"Karte öffnen →", url:"deutsche-adressen.html" },
       0: { emoji:"🆘", titel:"Schon vorgesorgt?", text:"Die digitale Notfallkarte kann Leben retten – 2 Minuten ausfüllen.", cta:"Notfallkarte öffnen →", url:"notfallkarte.html" }
     },
@@ -76,6 +76,27 @@ window.DS_CONFIG = {
       { datum:"2026-08-01", emoji:"🎉", titel:"Aktion Udon Thani", text:"Eröffnungswoche: Gratis-Topping", cta:"Hinkommen →", url:"https://100blend.com" }
       */
     ]
+  },
+
+  /* ---- 3a. PARTNER-TIPPS (dezent, eine kleine Zeile über dem Footer) ----
+     Je App höchstens 1–2 Einträge, nur wo es thematisch passt.
+     Erscheint nur, wenn der Partner-Link "live" ist. */
+  partnerTexte: {
+    safetywing: "🏥 Krankenversicherung für Thailand, monatlich kündbar: SafetyWing",
+    saily:      "📱 eSIM für Thailand, 10 % Rabatt mit Code special10: Saily",
+    nordvpn:    "🛡️ Online-Banking im Hotel- oder Café-WLAN absichern: NordVPN"
+  },
+  partnerTipps: {
+    "auswanderer-checkliste": ["safetywing","saily"],
+    "visum-tracker":          ["safetywing"],
+    "roller-versicherung":    ["safetywing"],
+    "notfallkarte":           ["safetywing"],
+    "medikamenten-uebersetzer":["safetywing"],
+    "mietwagen-checkliste":   ["safetywing"],
+    "grab-taxi-schaetzer":    ["saily"],
+    "thai-zahlen":            ["saily"],
+    "gebuehren-vergleich":    ["nordvpn"],
+    "wechselkurs-alarm":      ["nordvpn"]
   },
 
   /* ---- 3b. 100BLEND (Alt-Format, bleibt für Kompatibilität) ---- */

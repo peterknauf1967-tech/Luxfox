@@ -94,9 +94,6 @@
     if(sp.length) return sp[0];
     var w = (A.wochenplan||{})[heute.getDay()];
     if(w) return w;
-    // Fallback: alter "Smoothie des Tages"
-    var s = (C.hundertblend||{}).smoothieDesTages;
-    if(s) return { emoji:s.emoji||'🥤', titel:'Smoothie des Tages: '+(s.name||''), text:'100blend · '+(s.preis||''), cta:'Take my franchise →', url:(C.hundertblend||{}).franchiseLink||'#' };
     return null;
   }
   function angebotLink(a){
@@ -111,10 +108,9 @@
   window.injectAngebot = function(targetSel){
     if(window.__dsAngebot) return; window.__dsAngebot = true;
     var a = angebotHeute(); if(!a) return;
-    // Eigenwerbung nicht auf der eigenen Seite zeigen -> Fallback Smoothie
+    // Eigenwerbung nicht auf der eigenen Seite zeigen -> SafetyWing-Tipp statt Selbstverweis
     if(a.url && !/^https?:/.test(a.url) && a.url.toLowerCase()===DS_FILE){
-      var s=(C.hundertblend||{}).smoothieDesTages||{};
-      a = { emoji:s.emoji||'🥤', titel:'Smoothie des Tages: '+(s.name||''), text:'100blend · '+(s.preis||''), cta:'100blend entdecken →', url:(C.hundertblend||{}).franchiseLink||'https://100blend.com' };
+      a = { emoji:'🏥', titel:'Krankenversicherung ab 1 Monat', text:'SafetyWing – monatlich kündbar, für Nomaden & Expats.', cta:'Angebot ansehen →', affKey:'safetywing' };
     }
     var link = angebotLink(a);
     var el = document.createElement('div');
@@ -141,8 +137,28 @@
     return '<a class="aff disabled" title="Partner-Link folgt nach Genehmigung">'+label+' (bald verfügbar)</a>';
   };
 
+  // Partner-Tipp: eine dezente Textzeile je passender App (config.js -> partnerTipps)
+  window.injectPartnerTipp = function(){
+    if(window.__dsTipp) return; window.__dsTipp = true;
+    var file = DS_FILE.replace(/\.html?$/i,'').toLowerCase();
+    var heute = angebotHeute() || {};
+    var keys = ((C.partnerTipps||{})[file] || []).filter(function(k){ return k !== heute.affKey; });
+    var zeilen = keys.map(function(k){
+      var a = (C.affiliate||{})[k] || {}; var t = (C.partnerTexte||{})[k];
+      if(a.status!=='live' || !a.url || !t) return '';
+      return '<a href="'+a.url+'" target="_blank" rel="noopener sponsored">'+t+' →</a>';
+    }).filter(Boolean);
+    if(!zeilen.length) return;
+    var el = document.createElement('div');
+    el.className = 'ptipp';
+    el.innerHTML = '<span>Partner-Tipp</span>'+zeilen.join('');
+    var t = document.querySelector('main') || document.body;
+    t.appendChild(el);
+  };
+
   // Standard-Footer mit Impressum + Affiliate-Hinweis + Profil-Link + Version
   window.injectFooter = function(){
+    try{ injectPartnerTipp(); }catch(e){}
     var f = C.firma || {};
     var el = document.createElement('footer');
     el.className = 'app';

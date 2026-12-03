@@ -19,8 +19,8 @@
 function render(){var d=document.getElementById('dauer').value;
   var rec=d.indexOf('länger')>=0?'Für lange Aufenthalte: lokale SIM vor Ort, eSIM nur zur Überbrückung.':'Für Kurz-/Mittelaufenthalt sind eSIMs am bequemsten – sofort startklar.';
   var h='<div class="card"><p>'+rec+'</p></div>';
+  h+='<div class="card"><b>Saily (NordVPN-Team)</b><p class="muted">Asien-Regionalpaket, gute Geschwindigkeit. <b>10 % Rabatt mit Code special10.</b></p>'+affBtn('saily','Saily-Paket ansehen')+'</div>';
   h+='<div class="card"><b>Airalo</b><p class="muted">Größter eSIM-Anbieter, 200+ Länder, einfache App.</p>'+affBtn('airalo','Airalo-Paket ansehen')+'</div>';
-  h+='<div class="card"><b>Saily (NordVPN-Team)</b><p class="muted">Asien-Regionalpaket, gute Geschwindigkeit.</p>'+affBtn('nordvpn','Saily/NordVPN ansehen')+'</div>';
   document.getElementById('empf').innerHTML=h;}
 render();injectBlend('main');injectFooter();
 </script>
