@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Euro-Baht-Rechner: Euro in Baht umrechnen, auch offline | Luxfox</title>
+<meta name="description" content="Kostenloser Euro-Baht-Rechner fürs Handy: Euro in Baht und Baht in Euro umrechnen, mit Tageskurs, Zeitstempel und Wechselstuben-Vergleich. Funktioniert auch offline.">
+<meta name="author" content="Luxfox Limited">
+<meta name="theme-color" content="#0B2A5B">
+<!-- BEI DER UMSTELLUNG ANPASSEN: canonical, og:url, og:image, twitter:image und JSON-LD-url
+     zeigen bis zur Freigabe bewusst auf /app-neu/. -->
+<link rel="canonical" href="https://luxfox.net/app-neu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Luxfox">
+<meta property="og:url" content="https://luxfox.net/app-neu/">
+<meta property="og:title" content="Euro-Baht-Rechner für Thailand">
+<meta property="og:description" content="Euro in Baht und zurück, mit Tageskurs und Wechselstuben-Vergleich. Kostenlos, auch offline.">
+<meta property="og:image" content="https://luxfox.net/app-neu/teilen.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Euro-Baht-Rechner für Thailand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Euro-Baht-Rechner für Thailand">
+<meta name="twitter:description" content="Euro in Baht und zurück. Kostenlos, auch offline.">
+<meta name="twitter:image" content="https://luxfox.net/app-neu/teilen.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Euro-Baht-Rechner","url":"https://luxfox.net/app-neu/","applicationCategory":"FinanceApplication","operatingSystem":"Web, Android, iOS","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["de","en"],"publisher":{"@type":"Organization","name":"Luxfox Limited"}}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0B2A5B;--blue2:#13407F;--gold:#E8B23A;--ink:#16203A;--muted:#5A667F;--line:#DDE3EE;--bg:#F4F6FB;--soft:#EEF2F8;--gain:#1F7A4F;--loss:#B92B2B}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom);overflow-wrap:break-word}
+[data-l=en]{display:none}
+.en [data-l=en]{display:revert}
+.en [data-l=de]{display:none}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:calc(.8rem + env(safe-area-inset-top)) 1rem 2.4rem}
+.top{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+h1{font-size:1.25rem;line-height:1.2}
+h1 b{color:var(--gold)}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:99px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#fff;min-width:44px;min-height:40px;font-size:.8rem;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--blue)}
+main{max-width:560px;margin:-1.6rem auto 0;padding:0 1rem 2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:0 10px 30px -20px #0b2a5b88}
+.feld{display:block;border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:.6rem .9rem}
+.feld.an{border-color:var(--blue);background:#fff}
+.feld b{display:flex;justify-content:space-between;font-size:.95rem;color:var(--muted)}
+.feld.an b{color:var(--blue)}
+.feld input{width:100%;min-width:0;border:0;background:none;outline:0;font-size:3.1rem;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.feld:focus-within{outline:3px solid var(--gold);outline-offset:1px}
+.tausch{display:block;width:52px;height:52px;margin:-.5rem auto;position:relative;border-radius:50%;border:3px solid #fff;background:var(--blue);color:#fff;font-size:1.4rem;line-height:1}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.9rem}
+.quick button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--blue);font-size:1.05rem;font-weight:700}
+.kurs{display:flex;align-items:center;gap:.8rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.kurs div{flex:1;min-width:0}
+.kurs strong{font-size:1.15rem}
+.kurs p{font-size:.85rem;color:var(--muted)}
+.kurs p.warn{color:#7A5600;font-weight:600}
+.kurs button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:1.3rem;color:var(--blue)}
+.kurs button:disabled{opacity:.4}
+h2{font-size:1.1rem;margin:1.8rem 0 .6rem}
+.stube{margin-top:1rem}
+.stube h2{margin:0 0 .5rem;font-size:1rem}
+.stube label{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.stube input{width:110px;font-size:1.3rem;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:.3rem .6rem;background:var(--soft)}
+#stube-text{margin-top:.6rem}
+#stube-diff{font-weight:700}
+.gain{color:var(--gain)}
+.loss{color:var(--loss)}
+.akt{display:flex;gap:.6rem;margin-top:1rem}
+.akt button{flex:1;min-height:50px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700}
+.akt #teilen{background:var(--gold);color:var(--blue)}
+.hilfe{margin-top:.6rem;font-size:.9rem}
+.p{display:flex;align-items:center;gap:.8rem;min-height:60px;padding:.7rem .9rem;margin-bottom:.5rem;background:#fff;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+.p i{font-style:normal;font-size:1.5rem}
+.p>span{flex:1;font-size:.88rem;color:var(--muted)}
+.p b{display:block;font-size:1rem;color:var(--ink)}
+.klein{font-size:.85rem;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.5rem}
+summary{padding:.8rem 1rem;font-weight:700;color:var(--blue);cursor:pointer}
+details p{padding:0 1rem .9rem;font-size:.95rem}
+footer{text-align:center;font-size:.85rem;color:var(--muted);padding:0 1rem 2rem}
+footer a,.klein a{color:var(--blue)}
+footer a{display:inline-block;padding:.5rem .4rem}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <h1><b>Euro</b> ⇄ <b>Baht</b> <span data-l="de">Rechner</span><span data-l="en">Converter</span></h1>
+  <div class="lang"><button id="l-de" aria-pressed="true">DE</button><button id="l-en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main>
+  <section class="card">
+    <label class="feld an" id="f-EUR"><b><span>🇪🇺 Euro</span><span>€</span></b>
+      <input id="EUR" type="text" inputmode="decimal" autocomplete="off" aria-label="Euro"></label>
+    <button class="tausch" id="tausch" aria-label="Richtung tauschen / Swap direction">⇅</button>
+    <label class="feld" id="f-THB"><b><span>🇹🇭 Thai Baht</span><span>฿</span></b>
+      <input id="THB" type="text" inputmode="decimal" autocomplete="off" aria-label="Thai Baht"></label>
+    <div class="quick" id="quick"></div>
+    <div class="kurs">
+      <div><strong id="kurs"></strong><p id="stand" role="status"></p></div>
+      <button id="neu" aria-label="Kurs aktualisieren / Refresh rate">↻</button>
+    </div>
+  </section>
+
+  <section class="card stube">
+    <h2><span data-l="de">🏪 Wechselstube vergleichen</span><span data-l="en">🏪 Compare a money changer</span></h2>
+    <label>1 € = <input id="stube" type="text" inputmode="decimal" autocomplete="off" placeholder="36,50"> ฿</label>
+    <div id="stube-out" hidden><p id="stube-text"></p><p id="stube-diff"></p></div>
+  </section>
+
+  <div class="akt">
+    <button id="install"><span data-l="de">📲 Installieren</span><span data-l="en">📲 Install</span></button>
+    <button id="teilen"><span data-l="de">Teilen</span><span data-l="en">Share</span></button>
+  </div>
+  <p class="hilfe" id="hilfe" role="status" hidden></p>
+
+  <h2><span data-l="de">Nützlich in Thailand</span><span data-l="en">Useful in Thailand</span></h2>
+  <a class="p" target="_blank" rel="noopener sponsored" href="https://safetywing.com/?referenceID=26557404&amp;utm_source=26557404&amp;utm_medium=Ambassador"><i>🏥</i><span><b>SafetyWing</b><span data-l="de">Krankenversicherung, monatlich kündbar</span><span data-l="en">Health insurance, cancel monthly</span></span>→</a>
+  <a class="p" target="_blank" rel="noopener sponsored" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=152036"><i>🔒</i><span><b>NordVPN</b><span data-l="de">Sicherer in öffentlichen WLANs</span><span data-l="en">Safer on public Wi-Fi</span></span>→</a>
+  <a class="p" target="_blank" rel="noopener sponsored" href="https://go.saily.site/aff_c?offer_id=101&amp;aff_id=15794"><i>📶</i><span><b>Saily eSIM</b><span data-l="de">Mobiles Internet für Thailand</span><span data-l="en">Mobile data for Thailand</span></span>→</a>
+  <p class="klein"><span data-l="de">Werbe-Links: Der Preis bleibt für dich gleich, der Anbieter zahlt eine kleine Provision. So bleibt der Rechner kostenlos.</span><span data-l="en">Affiliate links: the price stays the same for you, the provider pays a small commission. That keeps this tool free.</span></p>
+
+  <section data-l="de">
+    <h2>Euro in Baht umrechnen</h2>
+    <p>Ob in Udon Thani auf dem Markt, am Geldautomaten oder in der Wechselstube: Tippe einen Betrag in Euro oder Baht ein, der andere erscheint sofort. Der Kurs ist ein Mittelkurs zur Orientierung. Banken und Wechselstuben rechnen mit eigenen Kursen.</p>
+    <h2>Häufige Fragen</h2>
+    <details><summary>Wie viel ist 1 Euro in Baht?</summary><p>Der Kurs ändert sich an jedem Bankarbeitstag. Den letzten Wert siehst du oben unter den Schnellbeträgen, zusammen mit dem Stand.</p></details>
+    <details><summary>Funktioniert der Rechner offline?</summary><p>Ja. Nach dem ersten Laden merkt sich dein Gerät den letzten Kurs und rechnet ohne Internet damit weiter. Der Stand zeigt, wie alt er ist.</p></details>
+    <details><summary>Was wähle ich am Geldautomaten?</summary><p>Lehne die Umrechnung des Automaten ab („Without conversion“) und lass in Baht abrechnen. Dann rechnet deine eigene Bank um, meist deutlich günstiger. Dazu kommt oft eine feste Automatengebühr, die der Automat vorher anzeigt.</p></details>
+  </section>
+  <section data-l="en">
+    <h2>Convert euro to baht</h2>
+    <p>At a market in Udon Thani, at an ATM or at a money changer: type an amount in euro or baht and the other appears instantly. The rate is a mid-market rate for orientation. Banks and money changers use their own rates.</p>
+    <h2>Questions</h2>
+    <details><summary>Does it work offline?</summary><p>Yes. After the first load your device remembers the last rate and keeps converting without internet.</p></details>
+    <details><summary>What do I choose at the ATM?</summary><p>Decline the conversion offered by the ATM (“Without conversion”) and be charged in baht. Your own bank then converts, usually at a much better rate.</p></details>
+  </section>
+  <p class="klein" style="margin-top:1rem"><span data-l="de">Kursquellen</span><span data-l="en">Rate sources</span>: <a href="https://frankfurter.dev" rel="noopener" target="_blank">Frankfurter</a>, <span data-l="de">Ersatz</span><span data-l="en">backup</span>: <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">Rates By Exchange Rate API</a></p>
+</main>
+
+<footer>
+  <a href="/apps/"><span data-l="de">Weitere Tools</span><span data-l="en">More tools</span></a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><br>© 2026 Luxfox Limited (Hong Kong)
+</footer>
+
+<script>
+'use strict';
+// Eigene Schlüssel: localStorage wird mit der alten App (fx-...) geteilt, deren Werte bleiben unberührt.
+const K_KURS='rechner-neu-kurs', K_LANG='rechner-neu-lang';
+const RICHTWERT={rate:36.97,date:'2026-12-02'};   // nur wenn noch nie ein Kurs geladen wurde
+const QUICK={EUR:[10,20,50,100,500,1000],THB:[20,100,500,1000,5000,10000]};
+const QUELLEN=[
+  {url:'https://api.frankfurter.dev/v1/latest?base=EUR&symbols=THB',datum:j=>j.date},
+  {url:'https://open.er-api.com/v6/latest/EUR',datum:j=>new Date(j.time_last_update_unix*1000).toISOString().slice(0,10)}
+];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang='de', aktiv='EUR', betrag=100, kurs=null, frisch=false, laedt=false;
+
+const ok=r=>typeof r==='number'&&r>10&&r<100;
+const loc=()=>lang==='en'?'en-GB':'de-DE';
+const t=(de,en)=>lang==='en'?en:de;
+const fmt=(n,min,max)=>n.toLocaleString(loc(),{minimumFractionDigits:min,maximumFractionDigits:max===undefined?min:max});
+const geld=(n,w)=>w==='THB'?fmt(n,0,n<100?2:0):fmt(n,2);
+
+// Versteht 1000 / 1.000 / 1.000,50 / 1,5 / 1.5 (im Englischen mit getauschten Trennzeichen)
+function zahl(s){
+  s=String(s).replace(/[^0-9.,]/g,'');
+  const dez=lang==='en'?'.':',', tsd=lang==='en'?',':'.';
+  if(s.includes(dez)) s=s.split(tsd).join('').replace(dez,'.');
+  else if(new RegExp('^[1-9]\\d{0,2}(\\'+tsd+'\\d{3})+$').test(s)) s=s.split(tsd).join('');
+  else s=s.replace(tsd,'.');
+  return parseFloat(s)||0;
+}
+function passe(el){const n=el.value.length;el.style.fontSize=n>16?'1.4rem':n>12?'1.8rem':n>9?'2.4rem':''}
+
+function rechne(){
+  const r=(kurs||RICHTWERT).rate, ziel=aktiv==='EUR'?'THB':'EUR';
+  $(ziel).value=betrag>0?geld(aktiv==='EUR'?betrag*r:betrag/r,ziel):'';
+  passe($('EUR'));passe($('THB'));
+  const s=zahl($('stube').value);
+  $('stube-out').hidden=!(s>0&&betrag>0);
+  if(s>0&&betrag>0){
+    // EUR: wie viele Baht bekomme ich? THB: wie viele Euro muss ich dafür tauschen?
+    const eur=aktiv==='EUR', du=eur?betrag*s:betrag/s, mitte=eur?betrag*r:betrag/r;
+    const diff=du-mitte, gut=eur?diff>=0:diff<=0, w=eur?' ฿':' €';
+    $('stube-text').textContent=eur
+      ?t('Du bekommst ','You get ')+geld(du,'THB')+w
+      :t('Für ','For ')+geld(betrag,'THB')+t(' ฿ tauschst du ',' ฿ you exchange ')+geld(du,'EUR')+w;
+    $('stube-diff').className=gut?'gain':'loss';
+    $('stube-diff').textContent=geld(Math.abs(diff),eur?'THB':'EUR')+w+(diff>=0?t(' mehr',' more'):t(' weniger',' less'))+t(' als zum Mittelkurs (',' than at the mid-market rate (')+fmt(Math.abs(diff/mitte*100),1)+' %)';
+  }
+}
+function zeigeBetrag(){$(aktiv).value=betrag>0?fmt(betrag,0,2):'';rechne()}
+function zeigeRichtung(){
+  for(const w of ['EUR','THB']) $('f-'+w).classList.toggle('an',w===aktiv);
+  $('quick').replaceChildren(...QUICK[aktiv].map(q=>{
+    const b=document.createElement('button');
+    b.textContent=fmt(q,0)+(aktiv==='EUR'?' €':' ฿');
+    b.onclick=()=>{betrag=q;zeigeBetrag()};
+    return b;
+  }));
+}
+function tag(iso){return new Date(iso+'T12:00:00').toLocaleDateString(loc(),{day:'2-digit',month:'2-digit',year:'numeric'})}
+function zeigeKurs(){
+  $('kurs').textContent='1 € = '+fmt((kurs||RICHTWERT).rate,2)+' ฿';
+  const p=$('stand');
+  if(!kurs) p.textContent=t('Richtwert vom ','Estimate from ')+tag(RICHTWERT.date)+(laedt?t(' · lade Kurs …',' · loading rate …'):t(' · noch kein Kurs geladen',' · no rate loaded yet'));
+  else{
+    const d=new Date(kurs.time);
+    p.textContent=t('Stand ','As of ')+tag(kurs.date)+t(' · geladen ',' · loaded ')
+      +d.toLocaleDateString(loc(),{day:'2-digit',month:'2-digit',year:'numeric'})+', '+d.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})+t(' Uhr','')
+      +(frisch?'':laedt?t(' · aktualisiere …',' · refreshing …'):t(' · offline, gespeicherter Kurs',' · offline, saved rate'));
+  }
+  p.className=frisch||laedt?'':'warn';
+  $('neu').disabled=laedt;
+}
+async function hole(q){
+  const c=new AbortController(), to=setTimeout(()=>c.abort(),8000);
+  try{
+    const r=await fetch(q.url,{cache:'no-store',signal:c.signal});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    if(!j.rates||!ok(j.rates.THB)) throw new Error('Kurs unplausibel');
+    return {rate:j.rates.THB,date:q.datum(j),time:Date.now()};
+  }finally{clearTimeout(to)}
+}
+async function lade(){
+  if(laedt) return;
+  laedt=true;frisch=false;zeigeKurs();
+  for(const q of QUELLEN){
+    try{kurs=await hole(q);frisch=true;store.set(K_KURS,JSON.stringify(kurs));break}catch(e){}
+  }
+  laedt=false;zeigeKurs();rechne();
+}
+function setLang(l){
+  const s=zahl($('stube').value);
+  lang=l;store.set(K_LANG,l);
+  document.documentElement.lang=l;
+  document.body.classList.toggle('en',l==='en');
+  $('l-de').setAttribute('aria-pressed',l==='de');$('l-en').setAttribute('aria-pressed',l==='en');
+  $('stube').placeholder=t('36,50','36.50');
+  if(s>0) $('stube').value=fmt(s,0,4);
+  $('hilfe').hidden=true;
+  zeigeRichtung();zeigeBetrag();zeigeKurs();
+}
+function hinweis(s){$('hilfe').textContent=s;$('hilfe').hidden=false}
+
+for(const w of ['EUR','THB']){
+  $(w).onfocus=()=>{
+    if(aktiv!==w){aktiv=w;betrag=zahl($(w).value);zeigeRichtung();rechne()}
+    $(w).select();
+  };
+  $(w).oninput=()=>{betrag=zahl($(w).value);rechne()};
+  $(w).onblur=()=>{if(aktiv===w) zeigeBetrag()};
+}
+$('tausch').onclick=()=>{aktiv=aktiv==='EUR'?'THB':'EUR';zeigeRichtung();zeigeBetrag()};
+$('stube').oninput=rechne;
+$('neu').onclick=lade;
+$('l-de').onclick=()=>setLang('de');
+$('l-en').onclick=()=>setLang('en');
+
+let installFrage=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installFrage=e});
+$('install').onclick=()=>{
+  if(installFrage){installFrage.prompt();installFrage=null}
+  else hinweis(t('Android (Chrome): Menü ⋮ → „Zum Startbildschirm hinzufügen“. iPhone (Safari): Teilen → „Zum Home-Bildschirm“.','Android (Chrome): menu ⋮ → “Add to Home screen”. iPhone (Safari): Share → “Add to Home Screen”.'));
+};
+if(matchMedia('(display-mode: standalone)').matches) $('install').hidden=true;
+$('teilen').onclick=async()=>{
+  const url=document.querySelector('link[rel=canonical]').href;
+  if(navigator.share){try{await navigator.share({title:'Euro-Baht-Rechner',url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(url);hinweis(t('Link kopiert: ','Link copied: ')+url)}catch(e){hinweis(url)}
+};
+
+try{const c=JSON.parse(store.get(K_KURS));if(c&&ok(c.rate)&&c.date&&c.time) kurs=c}catch(e){}
+setLang(store.get(K_LANG)==='en'?'en':'de');
+lade();
+addEventListener('online',lade);
+addEventListener('offline',()=>{frisch=false;zeigeKurs()});
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&(!frisch||Date.now()-kurs.time>36e5)) lade();
+});
+// Nur /app-neu/: Dieser Service Worker darf die alte App nie kontrollieren.
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/app-neu/sw.js',{scope:'/app-neu/'}).catch(()=>{});
+</script>
+</body>
+</html>
