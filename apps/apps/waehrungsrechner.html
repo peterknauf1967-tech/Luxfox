@@ -44,7 +44,7 @@ function saveRates(){keys.forEach(function(k){if(k!=='EUR'){var v=parseFloat(doc
   dsSave('rates',rates);dsSave('rates_stand','manuell '+new Date().toLocaleDateString('de-DE'));showStand();calc();alert('Kurse gespeichert.');}
 function showStand(){document.getElementById('stand').textContent='Kurse: '+dsLoad('rates_stand','Richtwerte (bitte aktualisieren)');}
 function upd(){document.getElementById('stand').textContent='aktualisiere…';
-  fetch('https://api.frankfurter.app/latest?from=EUR&to=THB,USD').then(function(r){return r.json();}).then(function(d){
+  fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=THB,USD').then(function(r){return r.json();}).then(function(d){
     if(d&&d.rates){if(d.rates.THB)rates.THB=d.rates.THB;if(d.rates.USD)rates.USD=d.rates.USD;
       dsSave('rates',rates);dsSave('rates_stand','online '+(d.date||'')+' (THB/USD live, übrige Richtwerte)');showStand();buildEditor();calc();}
   }).catch(function(){document.getElementById('stand').textContent='Offline – gespeicherte Kurse aktiv.';});}
