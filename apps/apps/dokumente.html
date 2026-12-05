@@ -422,4 +422,24 @@ if(location.hash==='#tresor')tab('tresor');
 try{injectFooter()}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('tresor-sw.js',{scope:'./dokumente.html'}).catch(()=>{})}</script>
+<style>#instBox[hidden],#instBox [hidden]{display:none!important}</style>
+<div id="instBox" hidden style="position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#0f766e;color:#fff;border-radius:14px;padding:12px 14px;font:16px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)">
+<div id="instTxt" style="margin-bottom:8px">📲 <b>Tresor als App installieren</b> – dann ist sie mit eigenem Symbol auf dem Handy und funktioniert auch ohne Internet.</div>
+<button id="instBtn" style="background:#fff;color:#0f766e;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px">Jetzt installieren</button>
+<a id="instChrome" hidden style="display:inline-block;background:#fff;color:#0f766e;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none">In Chrome öffnen</a>
+<button id="instZu" style="background:none;color:#fff;border:0;font-size:15px;margin-left:8px;text-decoration:underline">Später</button>
+</div>
+<script>(function(){
+ var box=document.getElementById('instBox'),btn=document.getElementById('instBtn'),chr=document.getElementById('instChrome'),txt=document.getElementById('instTxt'),ev=null;
+ var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ try{if(app||localStorage.getItem('tresor-inst-zu')==='1')return}catch(e){if(app)return}
+ document.getElementById('instZu').onclick=function(){box.hidden=true;try{localStorage.setItem('tresor-inst-zu','1')}catch(e){}};
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;btn.hidden=false;chr.hidden=true;box.hidden=false});
+ btn.onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){box.hidden=true})}};
+ addEventListener('appinstalled',function(){box.hidden=true});
+ setTimeout(function(){if(ev)return;var android=/Android/i.test(navigator.userAgent),chrome=/Chrome\//.test(navigator.userAgent)&&!/wv|GSA\/|SamsungBrowser|FBAN|FBAV|Line\//.test(navigator.userAgent);
+  if(android&&!chrome){btn.hidden=true;chr.hidden=false;chr.href='intent://luxfox.net/apps/apps/dokumente.html#Intent;scheme=https;package=com.android.chrome;end';txt.innerHTML='📲 <b>Zum Installieren bitte in Chrome öffnen.</b> Hier (Google-App) lässt sich die App nicht installieren.';box.hidden=false}
+  else if(android){btn.hidden=true;txt.innerHTML='📲 <b>Installieren:</b> oben rechts ⋮ → „App installieren“ (bzw. „Zum Startbildschirm hinzufügen“ → „Installieren“).';box.hidden=false}
+ },2500);
+})();</script>
 </body></html>
