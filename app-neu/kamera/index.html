@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preis-Kamera: Baht-Preise live in Euro · Euro-Baht-Rechner</title>
+<meta name="description" content="Handy-Kamera auf ein Preisschild in Thailand halten und den Preis sofort in Euro sehen, auch pro 100 g und pro Kilo. Lautlos, ohne Foto, ohne Internet.">
+<meta name="theme-color" content="#0B2A5B">
+<link rel="manifest" href="/app-neu/manifest.json">
+<link rel="icon" href="/app-neu/icon-192.png">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0B2A5B;--gold:#E8B23A;--ink:#16203A;--muted:#5A667F;--line:#DDE3EE;--bg:#FFF8EC;--red:#C62828}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column}
+header{background:var(--blue);color:#fff;padding:calc(.55rem + env(safe-area-inset-top)) .8rem .55rem;display:flex;align-items:center;gap:.6rem}
+header a{color:#fff;text-decoration:none;font-size:1.5rem;line-height:1;padding:.2rem .4rem}
+header h1{font-size:1.1rem;flex:1}
+header h1 b{color:var(--gold)}
+#kurs{font-size:.8rem;opacity:.9;text-align:right}
+.buehne{position:relative;background:#000;flex:0 0 auto;height:58vh;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+canvas#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:var(--bg);padding:1.2rem;text-align:center}
+.start button{background:var(--blue);color:#fff;border:0;border-radius:18px;font-size:1.35rem;font-weight:800;padding:1.1rem 1.6rem;min-height:64px}
+.start p{color:var(--muted);max-width:30rem}
+.start[hidden]{display:none}
+.knoepfe{display:flex;gap:.5rem;padding:.6rem .8rem;background:#fff;border-bottom:1px solid var(--line)}
+.knoepfe button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:1rem;font-weight:700;color:var(--blue)}
+.knoepfe button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.knoepfe button[hidden]{display:none}
+main{flex:1;overflow:auto;padding:.7rem .8rem 1.2rem}
+#status{color:var(--muted);font-size:.95rem;margin-bottom:.5rem}
+.k{background:#fff;border-radius:16px;padding:.8rem 1rem;margin-bottom:.6rem;box-shadow:0 4px 0 rgba(11,42,91,.08)}
+.k .gross{font-size:1.9rem;font-weight:800;line-height:1.15}
+.k .gross .eur{color:var(--red)}
+.k .thb{color:var(--muted);font-size:1.1rem;font-weight:600}
+.k .pro{margin-top:.35rem;font-size:1.05rem;font-weight:700}
+.k .pro span{display:inline-block;background:#FFF3D6;border-radius:8px;padding:.1rem .45rem;margin:.15rem .2rem 0 0}
+.k.schwach{opacity:.75}
+.k.schwach .gross{font-size:1.4rem}
+.woerter{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .7rem}
+.woerter span{background:var(--blue);color:#fff;border-radius:10px;padding:.25rem .6rem;font-weight:700}
+.klein{color:var(--muted);font-size:.82rem;margin-top:.6rem}
+</style>
+</head>
+<body>
+<header>
+  <a href="/app-neu/" aria-label="Zurück zum Rechner">←</a>
+  <h1>📷 Preis-<b>Kamera</b></h1>
+  <div id="kurs"></div>
+</header>
+
+<div class="buehne" id="buehne">
+  <video id="vid" playsinline muted></video>
+  <canvas id="ov"></canvas>
+  <div class="start" id="start">
+    <button id="los">📷 Preise scannen</button>
+    <p>Halte die Kamera auf ein Preisschild. Der Preis erscheint sofort in Euro, bei Gewicht auch pro 100 g und pro Kilo.</p>
+    <p><b>Lautlos:</b> Es wird kein Foto gemacht. <b>Privat:</b> Das Bild bleibt auf deinem Handy.</p>
+  </div>
+</div>
+
+<div class="knoepfe">
+  <button id="halt" aria-pressed="false">⏸ Anhalten</button>
+  <button id="licht" aria-pressed="false" hidden>🔦 Licht</button>
+  <button id="ton" aria-pressed="false">🔊 Ansage</button>
+</div>
+
+<main>
+  <p id="status" role="status">Tippe auf „Preise scannen“.</p>
+  <div class="woerter" id="woerter"></div>
+  <div id="liste"></div>
+  <p class="klein">Kurs: Europäische Zentralbank (über Frankfurter), offline der zuletzt geladene Kurs. Die Erkennung kann sich bei schlechtem Licht oder Handschrift irren. Im Zweifel den Betrag im <a href="/app-neu/">Rechner</a> eintippen.</p>
+</main>
+
+<script src="ocr/tesseract.min.js"></script>
+<script src="preis.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const K_KURS='rechner-neu-kurs';
+const RICHTWERT={rate:36.97,date:'2026-12-02'};
+const QUELLEN=[
+  {url:'https://api.frankfurter.dev/v1/latest?base=EUR&symbols=THB',datum:j=>j.date},
+  {url:'https://open.er-api.com/v6/latest/EUR',datum:j=>new Date(j.time_last_update_unix*1000).toISOString().slice(0,10)}
+];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ok=r=>typeof r==='number'&&r>10&&r<100;
+const de=(n,d=2)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const thb=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});
+let kurs=null;
+try{const c=JSON.parse(store.get(K_KURS));if(c&&ok(c.rate)) kurs=c}catch(e){}
+function zeigeKurs(){const k=kurs||RICHTWERT;$('kurs').innerHTML='1 € = '+de(k.rate,2)+' ฿<br>Stand '+k.date.split('-').reverse().join('.')}
+async function ladeKurs(){
+  if(kurs&&kurs.time&&Date.now()-kurs.time<36e5) return;
+  for(const q of QUELLEN){
+    try{
+      const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
+      const r=await fetch(q.url,{cache:'no-store',signal:c.signal});clearTimeout(to);
+      const j=await r.json();if(!j.rates||!ok(j.rates.THB)) continue;
+      kurs={rate:j.rates.THB,date:q.datum(j),time:Date.now()};store.set(K_KURS,JSON.stringify(kurs));break;
+    }catch(e){}
+  }
+  zeigeKurs();
+}
+zeigeKurs();ladeKurs();
+
+const vid=$('vid'),ov=$('ov'),ctx=ov.getContext('2d');
+let strom=null,worker=null,laeuft=false,halt=false,ton=false,letzteAnsage='',letzteZeit=0,anzeige={erg:[],woerter:[]},roi=null;
+
+function status(s){$('status').textContent=s}
+
+// Zielrahmen: Mitte des Videos, 86 % breit, 42 % hoch (in Video-Pixeln)
+function berechneRoi(){
+  const vw=vid.videoWidth,vh=vid.videoHeight;
+  const w=Math.round(vw*0.86),h=Math.round(vh*0.42);
+  roi={x:Math.round((vw-w)/2),y:Math.round((vh-h)/2),w,h};
+}
+// Video-Pixel → Bildschirm (object-fit: cover)
+function abbild(){
+  const cw=ov.clientWidth,ch=ov.clientHeight,vw=vid.videoWidth,vh=vid.videoHeight;
+  const s=Math.max(cw/vw,ch/vh);return{s,ox:(cw-vw*s)/2,oy:(ch-vh*s)/2};
+}
+
+function zeichne(){
+  const dpr=devicePixelRatio||1;
+  if(ov.width!==ov.clientWidth*dpr){ov.width=ov.clientWidth*dpr;ov.height=ov.clientHeight*dpr}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,ov.clientWidth,ov.clientHeight);
+  if(!roi||!vid.videoWidth) return;
+  const a=abbild();
+  const rx=a.ox+roi.x*a.s,ry=a.oy+roi.y*a.s,rw=roi.w*a.s,rh=roi.h*a.s;
+  ctx.fillStyle='rgba(0,0,0,.35)';
+  ctx.fillRect(0,0,ov.clientWidth,ry);ctx.fillRect(0,ry+rh,ov.clientWidth,ov.clientHeight-ry-rh);
+  ctx.fillRect(0,ry,rx,rh);ctx.fillRect(rx+rw,ry,ov.clientWidth-rx-rw,rh);
+  ctx.strokeStyle='#E8B23A';ctx.lineWidth=4;ctx.strokeRect(rx,ry,rw,rh);
+  ctx.font='800 22px system-ui,sans-serif';ctx.textBaseline='bottom';
+  for(const e of anzeige.erg.slice(0,4)){
+    if(!e.bbox) continue;
+    const x=rx+e.bbox.x0*a.s,y=ry+e.bbox.y0*a.s;
+    const txt=de(e.eur)+' €';const w=ctx.measureText(txt).width+16;
+    const yy=Math.max(30,y-4),xx=Math.min(Math.max(4,x),ov.clientWidth-w-4);
+    ctx.fillStyle=e.stark?'#E8B23A':'rgba(255,255,255,.9)';
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(xx,yy-28,w,28,8):ctx.rect(xx,yy-28,w,28);ctx.fill();
+    ctx.fillStyle='#16203A';ctx.fillText(txt,xx+8,yy-2);
+  }
+}
+
+function proText(e){
+  const t=[];
+  if(e.pro100g!==undefined) t.push('100 g = '+de(e.pro100g)+' €','1 kg = '+de(e.proKg)+' €');
+  if(e.pro100ml!==undefined) t.push('100 ml = '+de(e.pro100ml)+' €','1 Liter = '+de(e.proL)+' €');
+  if(e.proStk!==undefined) t.push('1 Stück = '+de(e.proStk)+' €');
+  return t;
+}
+function mengeText(m){
+  const e=m.einheit,b=Preis.BEDEUTUNG[e.e].de;
+  if(e.e==='ขีด') return m.v+' ขีด (= '+(m.v*100)+' g)';
+  const kurz={kg:'kg',g:'g',ml:'ml',l:'Liter'}[e.e];
+  return thb(m.v)+' '+(kurz||b)+(e.th?' ('+e.th+')':'');
+}
+function liste(){
+  $('woerter').innerHTML=anzeige.woerter.map(w=>'<span>'+w.th+' = '+w.de+'</span>').join('');
+  $('liste').innerHTML=anzeige.erg.slice(0,5).map(e=>{
+    const pro=proText(e);
+    return '<div class="k'+(e.stark?'':' schwach')+'"><div class="gross"><span class="eur">'+de(e.eur)+' €</span> <span class="thb">= '+thb(e.thb)+' ฿</span></div>'+
+      (e.menge?'<div class="thb">für '+mengeText(e.menge)+'</div>':'')+
+      (pro.length?'<div class="pro">'+pro.map(p=>'<span>'+p+'</span>').join('')+'</div>':'')+'</div>';
+  }).join('');
+}
+function sprich(){
+  if(!ton||!anzeige.erg.length||!('speechSynthesis' in window)) return;
+  const e=anzeige.erg[0];
+  const eu=Math.floor(e.eur),ct=Math.round((e.eur-eu)*100);
+  let s=thb(e.thb)+' Baht sind '+(eu?eu+' Euro '+(ct?ct:''):ct+' Cent');
+  if(e.proKg!==undefined&&!(e.menge&&e.menge.v===1&&e.menge.einheit.e==='kg')) s+='. Das Kilo kostet '+de(e.proKg).replace(',',' Euro ');
+  if(s===letzteAnsage&&Date.now()-letzteZeit<15000) return;
+  letzteAnsage=s;letzteZeit=Date.now();
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.rate=1;speechSynthesis.speak(u);
+}
+
+// Bildausschnitt für die Texterkennung: Graustufen + Kontrast. sc = Verkleinerung, frei = dunklen Rand weiß machen
+function ausschnitt(sc,frei){
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  c.width=Math.round(roi.w*sc);c.height=Math.round(roi.h*sc);
+  x.drawImage(vid,roi.x,roi.y,roi.w,roi.h,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data,W=c.width,H=c.height;let mi=255,ma=0;
+  const g=new Uint8ClampedArray(W*H);
+  for(let i=0,j=0;i<p.length;i+=4,j++){const v=p[i]*.3+p[i+1]*.59+p[i+2]*.11;g[j]=v;if(v<mi)mi=v;if(v>ma)ma=v}
+  const sp=Math.max(1,ma-mi);for(let j=0;j<g.length;j++) g[j]=(g[j]-mi)*255/sp;
+  if(frei){
+    // Dunkler Hintergrund, der den Bildrand berührt, wird weiß: Schild bleibt, Text im Schild bleibt
+    const s=128,q=new Int32Array(W*H);let a=0,e=0;const sieht=new Uint8Array(W*H);
+    const rein=k=>{if(!sieht[k]&&g[k]<s){sieht[k]=1;q[e++]=k}};
+    for(let i=0;i<W;i++){rein(i);rein((H-1)*W+i)}for(let j=0;j<H;j++){rein(j*W);rein(j*W+W-1)}
+    while(a<e){const k=q[a++],i=k%W;g[k]=255;if(i>0)rein(k-1);if(i<W-1)rein(k+1);if(k>=W)rein(k-W);if(k<W*(H-1))rein(k+W)}
+  }
+  for(let i=0,j=0;i<p.length;i+=4,j++){p[i]=p[i+1]=p[i+2]=g[j]}
+  x.putImageData(d,0,0);
+  return c;
+}
+async function lies(sc,frei){
+  const r=await worker.recognize(ausschnitt(sc,frei),{},{blocks:true,text:true});
+  const z=[];
+  for(const b of r.data.blocks||[]) for(const pa of b.paragraphs) for(const l of pa.lines){
+    const bb=l.bbox;z.push({text:l.text,bbox:{x0:bb.x0/sc,y0:bb.y0/sc,x1:bb.x1/sc,y1:bb.y1/sc}});
+  }
+  return {z,text:r.data.text};
+}
+
+async function scanne(){
+  // Zwei Größen (feine Schrift / große Preise), bei leerem Ergebnis zusätzlich ohne dunklen Rand
+  const voll=Math.min(1,1100/roi.w),halb=voll*0.5;
+  const A=await lies(voll,false),B=await lies(halb,false);
+  let zeilen=A.z.concat(B.z),text=A.text+'\n'+B.text;
+  let a=Preis.analysiere(zeilen,(kurs||RICHTWERT).rate);
+  if(!a.erg.some(e=>e.stark)){const C=await lies(halb,true);zeilen=zeilen.concat(C.z);text+='\n'+C.text;a=Preis.analysiere(zeilen,(kurs||RICHTWERT).rate)}
+  // Lage der Zahl im Zeilentext schätzen (für das Euro-Schild im Bild)
+  for(const e of a.erg){
+    const z=zeilen.find(z=>z.bbox===e.bbox);
+    if(z&&e.roh){const i=Preis.normal(z.text).indexOf(e.roh);if(i>=0){const w=z.bbox.x1-z.bbox.x0,n=Math.max(1,z.text.length);e.bbox={x0:z.bbox.x0+w*i/n,y0:z.bbox.y0,x1:z.bbox.x1,y1:z.bbox.y1}}}
+  }
+  window.__letzteErkennung={text,erg:a};
+  if(a.erg.length){anzeige=a;anzeige.zeit=Date.now();liste();sprich();status('Erkannt. Weiter auf ein anderes Schild halten.')}
+  else if(Date.now()-(anzeige.zeit||0)>2500){anzeige={erg:[],woerter:[]};liste();status('Halte das Preisschild in den gelben Rahmen.')}
+}
+
+async function schleife(){
+  laeuft=true;
+  while(laeuft){
+    if(!halt&&vid.readyState>=2){try{await scanne()}catch(e){console.warn(e)}}
+    await new Promise(r=>setTimeout(r,120));
+  }
+}
+(function male(){zeichne();requestAnimationFrame(male)})();
+
+$('los').onclick=async()=>{
+  $('los').disabled=true;status('Kamera wird geöffnet …');
+  try{
+    strom=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+  }catch(e){
+    $('los').disabled=false;
+    status('Kamera nicht erlaubt. Chrome: Schloss-Symbol in der Adresszeile → Kamera → Zulassen.');return;
+  }
+  vid.srcObject=strom;await vid.play();$('start').hidden=true;berechneRoi();
+  const track=strom.getVideoTracks()[0];
+  try{if(track.getCapabilities&&track.getCapabilities().torch) $('licht').hidden=false}catch(e){}
+  status('Texterkennung wird geladen … (beim ersten Mal ca. 10 MB, danach offline)');
+  worker=await Tesseract.createWorker(['tha','eng'],1,{workerPath:'ocr/worker.min.js',corePath:'ocr/',langPath:'ocr/',gzip:true});
+  const psm=new URLSearchParams(location.search).get('psm')||'11';
+  await worker.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});
+  status('Halte das Preisschild in den gelben Rahmen.');
+  schleife();
+};
+$('halt').onclick=()=>{
+  halt=!halt;$('halt').setAttribute('aria-pressed',halt);$('halt').textContent=halt?'▶ Weiter':'⏸ Anhalten';
+  if(!strom) return; halt?vid.pause():vid.play();
+};
+$('licht').onclick=async()=>{
+  const an=$('licht').getAttribute('aria-pressed')!=='true';
+  try{await strom.getVideoTracks()[0].applyConstraints({advanced:[{torch:an}]});$('licht').setAttribute('aria-pressed',an)}catch(e){}
+};
+$('ton').onclick=()=>{
+  ton=!ton;$('ton').setAttribute('aria-pressed',ton);
+  if(ton){letzteAnsage='';sprich()}else if('speechSynthesis' in window) speechSynthesis.cancel();
+};
+addEventListener('resize',()=>{if(vid.videoWidth) berechneRoi()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) ladeKurs()});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/app-neu/sw.js',{scope:'/app-neu/'}).catch(()=>{});
+</script>
+</body>
+</html>
