@@ -421,4 +421,5 @@ const q=new URLSearchParams(location.search);if(q.get('zeige')||q.get('teile'))t
 if(location.hash==='#tresor')tab('tresor');
 try{injectFooter()}catch(e){}
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('tresor-sw.js',{scope:'./dokumente.html'}).catch(()=>{})}</script>
 </body></html>
