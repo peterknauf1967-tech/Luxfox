@@ -1,0 +1,19 @@
+{
+  "name": "Visa-Dokumente & Tresor",
+  "short_name": "Dok-Tresor",
+  "description": "Pass, Einreisestempel, Flugticket und Mietvertrag mit PIN auf dem Handy. Dazu: welche Unterlagen für welches Thailand-Visum.",
+  "lang": "de",
+  "id": "/apps/apps/dokumente.html",
+  "start_url": "/apps/apps/dokumente.html#tresor",
+  "scope": "/apps/apps/dokumente.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {"src": "/luxfox-logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Pass zeigen", "url": "/apps/apps/dokumente.html?zeige=pass"},
+    {"name": "Check-in: Pass + Einreise teilen", "url": "/apps/apps/dokumente.html?teile=checkin"}
+  ]
+}

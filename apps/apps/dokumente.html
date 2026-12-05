@@ -1,0 +1,424 @@
+<!doctype html><html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e">
+<title>Visa-Dokumente & Tresor – welche Unterlagen für welches Thailand-Visum (Stand Dez. 2026)</title>
+<meta name="description" content="Welche Dokumente brauchst du für Visafrei, Verlängerung, Touristenvisum, DTV, Rentnervisum (Non-O, O-A, O-X) und Ehe-Verlängerung in Thailand? Plus Tresor: Pass, Einreisestempel, Flugticket und Mietvertrag mit 6-stelliger PIN auf dem Handy, zum Vorzeigen und Teilen.">
+<link rel="manifest" href="dokumente.webmanifest">
+<link rel="stylesheet" href="../shared/shared.css">
+<style>
+.tabs{display:flex;gap:8px;margin:12px 0 0}
+.tabs button{flex:1;background:#fff;color:var(--teal-dark);border:1.5px solid var(--teal)}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff}
+.check{list-style:none;padding:0;margin:10px 0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border:0}
+.check .ic{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.check li.da .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.check small{display:block;color:var(--muted)}
+.check button.mini{margin-left:auto;padding:6px 10px;font-size:13px;flex:none}
+.fakt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+.fakt b{color:var(--teal-dark)}
+.quellen{font-size:12px;color:var(--muted);word-break:break-word}
+.quellen a{color:var(--teal-dark)}
+/* PIN */
+.pin{display:flex;justify-content:center;gap:14px;margin:18px 0 8px}
+.pin i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--teal-dark);display:block}
+.pin i.voll{background:var(--teal-dark)}
+.pin.falsch{animation:wackel .35s}
+@keyframes wackel{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:10px auto}
+.tasten button{font-size:26px;font-weight:700;min-height:62px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px}
+.tasten button.leer{visibility:hidden}
+#pinTitel{text-align:center;font-weight:700;font-size:18px;margin:6px 0 0}
+#pinHinweis{text-align:center;min-height:22px;font-size:14px}
+/* Liste */
+.doks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dok{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--ink)}
+.dok .bild{height:110px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.dok .bild img{width:100%;height:100%;object-fit:cover}
+.dok .t{padding:8px 10px;font-size:14px;font-weight:700}
+.dok .t small{display:block;font-weight:400;color:var(--muted)}
+.leiste{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.leiste button,.leiste label.btn{flex:1;min-width:140px}
+/* Vollbild */
+#voll{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column}
+#voll[hidden]{display:none}
+#voll .kopf{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--teal-dark);color:#fff}
+#voll .kopf b{flex:1}
+#voll .kopf button{background:#fff;color:var(--teal-dark);padding:8px 12px}
+#voll .inhalt{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#fff}
+#voll .inhalt img{max-width:100%;max-height:100%}
+#voll .inhalt iframe{width:100%;height:100%;border:0}
+#voll .fuss{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#f1f5f9}
+#voll .fuss button{flex:1}
+.gesperrt-schutz{font-size:13px}
+button.secondary,label.btn.secondary{background:#fff;color:var(--teal-dark);border:1.5px solid var(--teal)}
+</style></head><body>
+<header class="app"><a class="home" href="../index.html">←</a><h1>🛂 Visa-Dokumente & Tresor</h1><p>Was du wirklich brauchst · sicher auf deinem Handy</p></header>
+<div class="wrap"><main>
+
+<div class="tabs" role="tablist">
+  <button id="t-liste" aria-pressed="true">📋 Was brauche ich?</button>
+  <button id="t-tresor" aria-pressed="false">🔒 Mein Tresor</button>
+</div>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="s-liste">
+  <div class="card">
+    <label for="visa">Deine Situation</label>
+    <select id="visa"></select>
+    <div id="info"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Unterlagen</h3>
+    <p class="muted" id="tresorHinweis">✓ = liegt schon in deinem Tresor (nach dem Entsperren sichtbar).</p>
+    <ul class="check" id="liste"></ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Immer gut zu wissen</h3>
+    <div class="fakt">
+      <b>TDAC</b><span>Digitale Einreisekarte, Pflicht seit 1. Mai 2025, frühestens 3 Tage vor Ankunft online ausfüllen, kostenlos (tdac.immigration.go.th).</span>
+      <b>TM30</b><span>Adressmeldung macht Hotel bzw. Vermieter. Den Beleg brauchst du bei jeder Verlängerung, also abfotografieren.</span>
+      <b>Bargeld</b><span>Mit Touristen- oder Non-Immigrant-Visum kann bei der Einreise ein Nachweis von 20.000 ฿ (Familie 40.000 ฿) verlangt werden.</span>
+      <b>Landgrenze</b><span>Visafrei über Land höchstens 2× pro Kalenderjahr.</span>
+      <b>Überziehen</b><span>500 ฿ pro Tag Strafe, bis 20.000 ฿; ab 90 Tagen Einreisesperre.</span>
+      <b>Udon Thani</b><span>Immigration: 345 Moo 6, Ban Lueam, Tel. 042-249-982. Jedes Büro darf Zusätzliches verlangen, vorher anrufen.</span>
+    </div>
+    <p class="muted">Stand 05.12.2026. Regeln ändern sich oft. Orientierung, keine Rechtsberatung. Quellen stehen bei jeder Visaform.</p>
+  </div>
+</section>
+
+<!-- ============ TRESOR ============ -->
+<section id="s-tresor" hidden>
+  <div class="card" id="pinKarte">
+    <p id="pinTitel">PIN eingeben</p>
+    <div class="pin" id="pinPunkte"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="pinHinweis" class="muted"></p>
+    <div class="tasten" id="tasten"></div>
+    <p class="muted gesperrt-schutz" id="schutzText">Deine Dokumente werden auf diesem Handy verschlüsselt gespeichert (AES-256). Nichts geht an einen Server. Ohne PIN kann niemand sie öffnen, der dein Handy in die Hand bekommt. Die PIN kann niemand zurücksetzen, auch wir nicht. Ehrlich gesagt: Gegen Fachleute, die den Handyspeicher auslesen und alle Zahlen durchprobieren, ist eine 6-stellige PIN zu kurz. Für Alltag, Hotel und verlorenes Handy reicht sie, zusammen mit der Bildschirmsperre deines Handys.</p>
+  </div>
+
+  <div id="offen" hidden>
+    <div class="leiste">
+      <label class="btn" for="foto">📷 Foto aufnehmen</label>
+      <label class="btn secondary" for="datei">📁 Datei / PDF</label>
+      <input id="foto" type="file" accept="image/*" capture="environment" hidden>
+      <input id="datei" type="file" accept="image/*,application/pdf" hidden>
+    </div>
+    <div class="card" id="neuKarte" hidden>
+      <label for="neuTyp">Was ist das?</label>
+      <select id="neuTyp"></select>
+      <label for="neuTitel">Bezeichnung (optional)</label>
+      <input id="neuTitel" placeholder="z. B. Einreise 12.11.2026 Udon">
+      <div class="leiste"><button id="neuSpeichern">Verschlüsselt speichern</button><button class="secondary" id="neuAbbruch">Abbrechen</button></div>
+    </div>
+    <div class="leiste">
+      <button id="checkin">🏨 Check-in: Pass + Einreise teilen</button>
+      <button class="secondary" id="sperren">🔒 Sperren</button>
+    </div>
+    <div class="doks" id="doks"></div>
+    <p class="muted" id="leer" hidden>Noch nichts gespeichert. Fang mit der Passseite und dem letzten Einreisestempel an.</p>
+    <div class="card">
+      <h3 style="margin-top:0">Sicherung</h3>
+      <p class="muted">Löscht du Chrome-Daten oder verlierst das Handy, sind die Dokumente weg. Lade ab und zu eine verschlüsselte Sicherung herunter (z. B. nach Google Drive). Sie lässt sich nur mit deiner PIN öffnen.</p>
+      <div class="leiste">
+        <button class="secondary" id="sichern">⬇ Sicherung speichern</button>
+        <label class="btn secondary" for="einlesen">⬆ Sicherung einlesen</label>
+        <input id="einlesen" type="file" accept=".luxfox,application/octet-stream,application/json" hidden>
+      </div>
+      <button class="secondary" id="pinNeu" style="width:100%">PIN ändern</button>
+    </div>
+  </div>
+</section>
+
+<div id="voll" hidden>
+  <div class="kopf"><b id="vollTitel"></b><button id="vollZu">✕ Schließen</button></div>
+  <div class="inhalt" id="vollInhalt"></div>
+  <div class="fuss"><button id="vollTeilen">📤 Teilen</button><button class="secondary" id="vollLaden">⬇ Speichern</button><button class="secondary" id="vollLoeschen">🗑</button></div>
+</div>
+
+</main></div>
+<script src="../shared/config.js"></script><script src="../shared/shared.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ================= DOKUMENT-ARTEN ================= */
+const TYPEN={
+  pass:{n:'Reisepass (Seite mit Foto)',i:'🛂'},
+  einreise:{n:'Letzter Einreisestempel',i:'🛬'},
+  visum:{n:'Visum / Verlängerungsstempel',i:'📄'},
+  tdac:{n:'TDAC-Bestätigung',i:'📲'},
+  flug:{n:'Flugticket / Weiterreise',i:'✈️'},
+  unterkunft:{n:'Hotelbuchung',i:'🏨'},
+  miete:{n:'Mietvertrag',i:'🏠'},
+  tm30:{n:'TM30-Beleg (Adressmeldung)',i:'🧾'},
+  tm47:{n:'Letzte 90-Tage-Meldung (TM47)',i:'🗓️'},
+  foto:{n:'Passfoto 4 × 6 cm',i:'🖼️'},
+  bank:{n:'Bankbuch / Bankbrief',i:'🏦'},
+  konto:{n:'Kontoauszüge (Heimat)',i:'💶'},
+  rente:{n:'Rentenbescheid',i:'📑'},
+  versicherung:{n:'Krankenversicherung (Nachweis)',i:'🏥'},
+  fuehrung:{n:'Führungszeugnis',i:'⚖️'},
+  arzt:{n:'Gesundheitszeugnis',i:'🩺'},
+  ausweis:{n:'Personalausweis / Meldebescheinigung',i:'🪪'},
+  heirat:{n:'Heiratsurkunde (Kor Ror 3)',i:'💍'},
+  partner:{n:'Thai-Ausweis + Hausbuch Ehepartner',i:'👫'},
+  sonstiges:{n:'Sonstiges',i:'📎'}
+};
+
+/* ================= VISA-FORMEN (Stand 05.12.2026) ================= */
+const VISA=[
+ {id:'frei',n:'Visafrei einreisen (Urlaub, bis 30 Tage)',
+  f:[['Aufenthalt','30 Tage seit 15.09.2026 (vorher 60), nur Tourismus'],['Kosten','keine'],['Verlängern','1× um 30 Tage bei der Immigration (1.900 ฿)'],['Landgrenze','höchstens 2× pro Kalenderjahr']],
+  d:[['pass','Reisepass, noch mind. 6 Monate gültig'],['tdac','TDAC online, frühestens 3 Tage vor Ankunft'],['flug','Rück- oder Weiterflug innerhalb 30 Tagen','Fluglinie und Grenze fragen oft danach'],['unterkunft','Adresse der ersten Unterkunft','für die TDAC'],[null,'Bargeld oder Karte für den Aufenthalt','Nachweis wird selten verlangt']],
+  q:['https://siam-legal.com/travel-to-thailand/thailand-approves-end-of-60-day-visa-free-stay/','https://visasnews.com/en/thailand-30-day-visa-free-stay-can-be-extended-by-another-30-days/']},
+ {id:'verl30',n:'Verlängerung +30 Tage (nach visafrei oder Touristenvisum)',
+  f:[['Wo','Immigration deiner Provinz, persönlich'],['Kosten','1.900 ฿, bar'],['Wann','vor Ablauf des Stempels'],['Ergebnis','meist am selben Tag']],
+  d:[['pass','Reisepass im Original + Kopien (Fotoseite, Einreisestempel, TDAC)','Kopien selbst unterschreiben'],['foto','1 Passfoto 4 × 6 cm'],[null,'Antrag TM7, ausgefüllt','gibt es vor Ort'],['tm30','TM30-Beleg','Hotel oder Vermieter fragen'],['flug','Weiterflug / Ausreise','wird oft verlangt'],['miete','Mietvertrag oder Hotelbuchung','als Adressnachweis']],
+  q:['https://visasnews.com/en/thailand-30-day-visa-free-stay-can-be-extended-by-another-30-days/','https://www.issacompass.com/insights/how-do-i-extend-my-tourist-visa']},
+ {id:'tr',n:'Touristenvisum TR (60 Tage)',
+  f:[['Aufenthalt','60 Tage pro Einreise, +30 Tage verlängerbar'],['Kosten','35 € (1 Einreise) / 175 € (mehrfach, 6 Monate)'],['Antrag','online, thaievisa.go.th']],
+  d:[['pass','Fotoseite des Reisepasses'],['foto','Passfoto, nicht älter als 6 Monate'],['flug','Flugbuchung'],['unterkunft','Hotelbuchung / Adresse'],['konto','Kontoauszug als Finanznachweis'],['ausweis','Wohnsitznachweis Deutschland']],
+  q:['https://frankfurt.thaiembassy.org/de/page/tourist-visa-tourism','https://www.thai-visa-services.com/de/thailaendische-botschaft-berlin']},
+ {id:'dtv',n:'DTV (Destination Thailand Visa, 5 Jahre)',
+  f:[['Aufenthalt','180 Tage pro Einreise, 5 Jahre gültig, mehrfach'],['Kosten','350 € (Antrag in Deutschland)'],['Geld','500.000 ฿ Guthaben nachweisen'],['Neu seit 31.08.2026','Wohnsitznachweis + Führungszeugnis']],
+  d:[['pass','Fotoseite des Reisepasses'],['foto','Passfoto, nicht älter als 6 Monate'],['konto','Kontoauszüge mit mind. 500.000 ฿'],['ausweis','Nachweis fester Wohnsitz (z. B. Personalausweis, Meldebescheinigung)','neu seit 31.08.2026'],['fuehrung','Führungszeugnis','neu seit 31.08.2026'],[null,'Arbeit: Arbeitsvertrag/Auftraggeber im Ausland, oder Soft Power: Kursbestätigung (Muay Thai, Kochkurs …)']],
+  q:['https://moscow.thaiembassy.org/en/publicservice/adjustment-to-supporting-documents-for-destination-thailand-visa-dtv-a','https://thethaiger.com/visas/dtv/']},
+ {id:'nono',n:'Rentnervisum Non-O (ab 50, aus Deutschland)',
+  f:[['Aufenthalt','90 Tage, dann in Thailand 1 Jahr verlängern'],['Kosten','70 € (1 Einreise) / 175 € (mehrfach)'],['Geld','65.000 ฿ Rente im Monat ODER 800.000 ฿ Guthaben (3 Monate)'],['Versicherung','für das Visum selbst nicht verlangt']],
+  d:[['pass','Fotoseite des Reisepasses'],['foto','Passfoto, nicht älter als 6 Monate'],['ausweis','Personalausweis (Vorder-/Rückseite) oder Meldebescheinigung'],['rente','Rentenbescheid (netto mind. ca. 1.700 €) – oder –'],['konto','Kontoauszüge: 3 Monate mind. ca. 20.000 € zum Monatsende'],[null,'Seiten mit allen Ein-/Ausreisestempeln der letzten 12 Monate']],
+  q:['https://image.mfa.go.th/mfa/0/kjBTSaxCcf/Consular/VISA/Non-Immigrant_O_(Retirement).pdf']},
+ {id:'oa',n:'Rentnervisum O-A (1 Jahr, ab 50)',
+  f:[['Aufenthalt','bis 1 Jahr pro Einreise'],['Kosten','175 €'],['Geld','65.000 ฿ Rente/Monat ODER 800.000 ฿ (3 Monate)'],['Versicherung','Pflicht, mind. 100.000 US-$ Deckung']],
+  d:[['pass','Fotoseite des Reisepasses'],['foto','Passfoto, nicht älter als 6 Monate'],['rente','Rentenbescheid – oder – Kontoauszüge 800.000 ฿'],['versicherung','Versicherungszertifikat (mind. 100.000 US-$, ganze Aufenthaltsdauer)','Formular „Foreign Insurance Certificate“ oder Thai-Versicherer über longstay.tgia.org'],['fuehrung','Führungszeugnis, max. 3 Monate alt'],['arzt','Gesundheitszeugnis (Formular der Botschaft), max. 3 Monate alt'],['ausweis','Personalausweis als Wohnsitznachweis'],[null,'Unterschriebene Erklärung (Declaration Form)'],[null,'Selfie mit geöffnetem Pass']],
+  q:['https://image.mfa.go.th/mfa/0/kjBTSaxCcf/Consular/VISA/Non-Immigrant-%E2%80%9CO-A%E2%80%9D-Long-Stay-1-year-4.pdf']},
+ {id:'ox',n:'Rentnervisum O-X (5 + 5 Jahre)',
+  f:[['Aufenthalt','5 Jahre, vor Ort auf 10 verlängerbar'],['Kosten','350 €'],['Geld','3 Mio. ฿ Guthaben – oder – 1,8 Mio. ฿ + Einkommen (Details bei der Botschaft)'],['Versicherung','Thai-Versicherer: ambulant 40.000 ฿, stationär 400.000 ฿']],
+  d:[['pass','Fotoseite des Reisepasses'],['foto','Passfoto'],['konto','Kontoauszug / Einlagenzertifikat'],['versicherung','Versicherungsnachweis (40.000 ฿ / 400.000 ฿)'],['fuehrung','Führungszeugnis'],['arzt','Gesundheitszeugnis']],
+  q:['https://image.mfa.go.th/mfa/0/kjBTSaxCcf/Consular/VISA/Non-Immigrant-%E2%80%9CO-X%E2%80%9D.pdf']},
+ {id:'rente1j',n:'Jahresverlängerung Rente (in Thailand)',
+  f:[['Wo','Immigration deiner Provinz (Udon: Ban Lueam)'],['Kosten','1.900 ฿'],['Wann','bis 30 Tage vor Ablauf'],['Geld','800.000 ฿ auf Thai-Konto (2 Monate vorher, 3 Monate danach, dann mind. 400.000 ฿) – oder – 65.000 ฿/Monat – oder – Kombination'],['Versicherung','nicht nötig nach Non-O-Einreise (nur bei O-A)']],
+  d:[['pass','Pass + unterschriebene Kopien (Fotoseite, Visum/letzte Verlängerung, Einreisestempel, TDAC)'],['foto','Passfoto 4 × 6 cm (außerhalb Bangkok oft 2)'],[null,'Antrag TM7'],['bank','Bankbrief (wenige Tage alt) + Bankbuch, aktualisiert am selben Tag'],['tm30','TM30-Beleg'],['miete','Mietvertrag oder Hausbuch','viele Büros wollen dazu eine handgezeichnete Wegskizze'],['tm47','Letzte 90-Tage-Meldung']],
+  q:['https://www.thailawonline.com/extension-based-on-retirement-in-thailand/']},
+ {id:'ehe1j',n:'Jahresverlängerung Ehe mit Thai',
+  f:[['Kosten','1.900 ฿'],['Geld','400.000 ฿ auf Thai-Konto ODER 40.000 ฿/Monat (manche Büros nehmen nur noch das Guthaben)'],['Prüfung','Hausbesuch/Fotos zusammen üblich']],
+  d:[['pass','Pass mit gültigem Non-O + Kopien'],['foto','2 Passfotos 4 × 6 cm'],[null,'Antrag TM7'],['heirat','Thai-Heiratsurkunde (Kor Ror 3)'],['partner','Thai-Ausweis + Hausbuch (Tabien Baan) des Ehepartners'],['bank','Bankbuch / Bankbrief (400.000 ฿)'],['tm30','TM30-Beleg'],[null,'Fotos von euch zuhause, Wegskizze']],
+  q:['https://www.thailawonline.com/thai-marriage/','https://www.expatica.com/th/move/immigration/non-o-visa-thailand-2174709/']},
+ {id:'tm47',n:'90-Tage-Meldung (TM47)',
+  f:[['Wann','15 Tage vorher bis 7 Tage danach'],['Kosten','keine'],['Online','nur in den 15 Tagen vorher möglich']],
+  d:[['pass','Pass + Kopien (Fotoseite, Visum, Einreise)'],[null,'Formular TM47'],['tm47','Beleg der letzten Meldung'],['tm30','TM30-Beleg']],
+  q:['https://www.thailawonline.com/extension-based-on-retirement-in-thailand/']},
+ {id:'reentry',n:'Wiedereinreise-Erlaubnis (vor Ausreise!)',
+  f:[['Wozu','Ohne Re-Entry erlischt die Jahresverlängerung bei Ausreise'],['Kosten','1.000 ฿ einmal / 3.800 ฿ mehrfach']],
+  d:[['pass','Pass + Kopien'],['foto','Passfoto 4 × 6 cm'],[null,'Formular TM8'],['flug','Flugticket (hilfreich)']],
+  q:['https://www.thailawonline.com/extension-based-on-retirement-in-thailand/']}
+];
+
+/* ================= CHECKLISTE ================= */
+let tresorTypen=new Set();   // nach Entsperren gefüllt
+function zeigeVisa(){
+  const v=VISA.find(x=>x.id===$('visa').value)||VISA[0];
+  $('info').innerHTML='<div class="fakt">'+v.f.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')+'</div>'+
+    '<p class="quellen">Quellen: '+v.q.map(u=>'<a href="'+u+'" target="_blank" rel="noopener">'+new URL(u).hostname.replace('www.','')+'</a>').join(' · ')+'</p>';
+  $('liste').innerHTML=v.d.map(([typ,txt,klein])=>{
+    const da=typ&&tresorTypen.has(typ);
+    return '<li class="'+(da?'da':'')+'"><span class="ic">'+(da?'✓':'')+'</span><span>'+(typ?TYPEN[typ].i+' ':'')+txt+(klein?'<small>'+klein+'</small>':'')+'</span>'+
+      (typ?'<button class="mini secondary" data-typ="'+typ+'">'+(da?'Zeigen':'+ Tresor')+'</button>':'')+'</li>';
+  }).join('');
+  $('liste').querySelectorAll('button[data-typ]').forEach(b=>b.onclick=()=>{zielTyp=b.dataset.typ;tab('tresor')});
+}
+$('visa').innerHTML=VISA.map(v=>'<option value="'+v.id+'">'+v.n+'</option>').join('');
+$('visa').onchange=zeigeVisa;
+
+/* ================= TABS ================= */
+let zielTyp=null;
+function tab(t){
+  $('t-liste').setAttribute('aria-pressed',t==='liste');$('t-tresor').setAttribute('aria-pressed',t==='tresor');
+  $('s-liste').hidden=t!=='liste';$('s-tresor').hidden=t!=='tresor';
+  if(t==='tresor'&&schluessel&&zielTyp){const d=doks.find(x=>x.typ===zielTyp);if(d)zeige(d);else{$('neuTyp').value=zielTyp;$('foto').click()}zielTyp=null}
+}
+$('t-liste').onclick=()=>tab('liste');$('t-tresor').onclick=()=>tab('tresor');
+
+/* ================= SPEICHER (IndexedDB) ================= */
+const DB='luxfox-tresor',ST='doks',META='meta';
+function db(){return new Promise((ok,nein)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(ST,{keyPath:'id'});r.result.createObjectStore(META)};r.onsuccess=()=>ok(r.result);r.onerror=()=>nein(r.error)})}
+async function tx(store,modus,f){const d=await db();return new Promise((ok,nein)=>{const t=d.transaction(store,modus);const s=t.objectStore(store);const r=f(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>nein(t.error)})}
+const metaGet=k=>tx(META,'readonly',s=>s.get(k));
+const metaSet=(k,v)=>tx(META,'readwrite',s=>s.put(v,k));
+const alleRoh=()=>tx(ST,'readonly',s=>s.getAll());
+const rohSet=v=>tx(ST,'readwrite',s=>s.put(v));
+const rohDel=id=>tx(ST,'readwrite',s=>s.delete(id));
+
+/* ================= KRYPTO ================= */
+const ITER=600000,enc=new TextEncoder(),dec=new TextDecoder();
+async function leite(pin,salz){
+  const b=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salz,iterations:ITER,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function verschl(k,daten){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv,ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},k,daten)}}
+async function entschl(k,iv,ct){return crypto.subtle.decrypt({name:'AES-GCM',iv},k,ct)}
+// Ein Dokument = JSON-Kopf + Datei, zusammen verschlüsselt
+function packe(kopf,bytes){const h=enc.encode(JSON.stringify(kopf)),out=new Uint8Array(4+h.length+bytes.byteLength);new DataView(out.buffer).setUint32(0,h.length);out.set(h,4);out.set(new Uint8Array(bytes),4+h.length);return out}
+function entpacke(buf){const v=new DataView(buf),n=v.getUint32(0);return{kopf:JSON.parse(dec.decode(new Uint8Array(buf,4,n))),bytes:buf.slice(4+n)}}
+
+/* ================= PIN-EINGABE ================= */
+let schluessel=null,eingabe='',modus='entsperren',ersteNeu='',doks=[],sperrTimer=null;
+function punkte(){[...$('pinPunkte').children].forEach((p,i)=>p.classList.toggle('voll',i<eingabe.length))}
+function hinweis(t,rot){$('pinHinweis').textContent=t;$('pinHinweis').className=rot?'danger':'muted'}
+function falsch(){$('pinPunkte').classList.remove('falsch');void $('pinPunkte').offsetWidth;$('pinPunkte').classList.add('falsch');if(navigator.vibrate)navigator.vibrate(120)}
+const ZIFFERN=['1','2','3','4','5','6','7','8','9','','0','⌫'];
+$('tasten').innerHTML=ZIFFERN.map(z=>'<button '+(z?'':'class="leer" tabindex="-1"')+' data-z="'+z+'" aria-label="'+(z==='⌫'?'Löschen':z)+'">'+z+'</button>').join('');
+$('tasten').onclick=e=>{const z=e.target.dataset&&e.target.dataset.z;if(z===undefined||z==='')return;taste(z)};
+addEventListener('keydown',e=>{if($('s-tresor').hidden||schluessel)return;if(/^\d$/.test(e.key))taste(e.key);else if(e.key==='Backspace')taste('⌫')});
+async function taste(z){
+  if(z==='⌫'){eingabe=eingabe.slice(0,-1);punkte();return}
+  if(eingabe.length>=6)return;eingabe+=z;punkte();
+  if(eingabe.length===6){const p=eingabe;eingabe='';setTimeout(punkte,150);await fertig(p)}
+}
+async function zustand(){
+  const m=await metaGet('pruef');
+  if(!m){modus='neu';$('pinTitel').textContent='Neue 6-stellige PIN festlegen';hinweis('Merke dir die PIN gut. Sie lässt sich nicht zurücksetzen.')}
+  else{modus='entsperren';$('pinTitel').textContent='PIN eingeben';hinweis('')}
+}
+async function fertig(pin){
+  if(modus==='neu'||modus==='aendern'){ersteNeu=pin;modus=modus==='neu'?'neu2':'aendern2';$('pinTitel').textContent='PIN wiederholen';hinweis('');return}
+  if(modus==='neu2'||modus==='aendern2'){
+    if(pin!==ersteNeu){falsch();hinweis('Die PINs stimmen nicht überein. Noch einmal.',true);modus=modus==='neu2'?'neu':'aendern';$('pinTitel').textContent='Neue 6-stellige PIN festlegen';return}
+    hinweis('Wird gespeichert …');
+    if(modus==='aendern2'){await neuVerschluesseln(pin);return}
+    const salz=crypto.getRandomValues(new Uint8Array(16)),k=await leite(pin,salz),p=await verschl(k,enc.encode('LUXFOX-OK'));
+    await metaSet('salz',salz);await metaSet('pruef',{iv:p.iv,ct:p.ct});await metaSet('fehl',{n:0,bis:0});
+    schluessel=k;await oeffne();return;
+  }
+  // Entsperren mit Wartezeit nach Fehlversuchen
+  const f=(await metaGet('fehl'))||{n:0,bis:0};
+  if(Date.now()<f.bis){hinweis('Zu viele Fehlversuche. Warte noch '+Math.ceil((f.bis-Date.now())/1000)+' s.',true);falsch();return}
+  hinweis('Prüfe …');
+  const salz=await metaGet('salz'),pr=await metaGet('pruef'),k=await leite(pin,salz);
+  try{await entschl(k,pr.iv,pr.ct)}catch(e){
+    f.n++;const warte=f.n>=5?Math.min(3600,30*Math.pow(2,f.n-5)):0;f.bis=Date.now()+warte*1000;await metaSet('fehl',f);
+    falsch();hinweis('Falsche PIN'+(warte?' – bitte '+warte+' s warten.':' ('+(5-f.n)+' Versuche bis zur Wartezeit)'),true);return}
+  await metaSet('fehl',{n:0,bis:0});schluessel=k;await oeffne();
+}
+
+/* ================= TRESOR OFFEN ================= */
+async function ladeDoks(){
+  const roh=await alleRoh();doks=[];
+  for(const r of roh){try{const {kopf,bytes}=entpacke(await entschl(schluessel,r.iv,r.ct));doks.push({id:r.id,...kopf,bytes})}catch(e){}}
+  doks.sort((a,b)=>b.zeit-a.zeit);tresorTypen=new Set(doks.map(d=>d.typ));
+}
+function url(d){return URL.createObjectURL(new Blob([d.bytes],{type:d.mime}))}
+function zeichneDoks(){
+  $('leer').hidden=doks.length>0;
+  $('doks').innerHTML=doks.map((d,i)=>'<button class="dok" data-i="'+i+'"><div class="bild">'+(d.mime.startsWith('image/')?'<img alt="" src="'+url(d)+'">':(TYPEN[d.typ]||TYPEN.sonstiges).i)+'</div><div class="t">'+(TYPEN[d.typ]||TYPEN.sonstiges).n+'<small>'+(d.titel||new Date(d.zeit).toLocaleDateString('de-DE'))+'</small></div></button>').join('');
+  $('doks').querySelectorAll('.dok').forEach(b=>b.onclick=()=>zeige(doks[+b.dataset.i]));
+  zeigeVisa();
+}
+async function oeffne(){
+  await ladeDoks();$('pinKarte').hidden=true;$('offen').hidden=false;zeichneDoks();weckeSperre();
+  const q=new URLSearchParams(location.search);
+  if(q.get('zeige')){const d=doks.find(x=>x.typ===q.get('zeige'));if(d)zeige(d)}
+  if(q.get('teile')==='checkin') teileCheckin();
+  if(zielTyp)tab('tresor');
+}
+function sperre(){
+  schluessel=null;doks=[];tresorTypen=new Set();$('doks').innerHTML='';$('voll').hidden=true;$('vollInhalt').innerHTML='';
+  $('offen').hidden=true;$('pinKarte').hidden=false;$('neuKarte').hidden=true;zustand();zeigeVisa();
+}
+function weckeSperre(){clearTimeout(sperrTimer);sperrTimer=setTimeout(sperre,3*60*1000)}
+['click','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{if(schluessel)weckeSperre()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&schluessel&&!teiltGerade)sperre()});
+$('sperren').onclick=sperre;
+
+/* Neues Dokument */
+let neuDatei=null;
+$('neuTyp').innerHTML=Object.entries(TYPEN).map(([k,v])=>'<option value="'+k+'">'+v.i+' '+v.n+'</option>').join('');
+async function verkleinere(file){
+  if(!file.type.startsWith('image/'))return{bytes:await file.arrayBuffer(),mime:file.type||'application/pdf'};
+  const bmp=await createImageBitmap(file),m=2200,s=Math.min(1,m/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.88));return{bytes:await b.arrayBuffer(),mime:'image/jpeg'};
+}
+function waehle(e){const f=e.target.files[0];e.target.value='';if(!f)return;neuDatei=f;$('neuKarte').hidden=false;$('neuTitel').value='';$('neuKarte').scrollIntoView({behavior:'smooth'})}
+$('foto').onchange=waehle;$('datei').onchange=waehle;
+$('neuAbbruch').onclick=()=>{neuDatei=null;$('neuKarte').hidden=true};
+$('neuSpeichern').onclick=async()=>{
+  if(!neuDatei||!schluessel)return;
+  const {bytes,mime}=await verkleinere(neuDatei);
+  const kopf={typ:$('neuTyp').value,titel:$('neuTitel').value.trim(),mime,name:neuDatei.name||'dokument',zeit:Date.now()};
+  const p=await verschl(schluessel,packe(kopf,bytes));
+  await rohSet({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),iv:p.iv,ct:p.ct});
+  neuDatei=null;$('neuKarte').hidden=true;await ladeDoks();zeichneDoks();
+};
+
+/* Anzeigen, Teilen, Speichern, Löschen */
+let aktuell=null,teiltGerade=false;
+function dateiname(d){const ext=d.mime==='application/pdf'?'pdf':'jpg';return (TYPEN[d.typ]||TYPEN.sonstiges).n.replace(/[^\wäöüÄÖÜß ]+/g,'').trim().replace(/\s+/g,'_')+'.'+ext}
+function zeige(d){
+  aktuell=d;$('vollTitel').textContent=(TYPEN[d.typ]||TYPEN.sonstiges).n+(d.titel?' · '+d.titel:'');
+  $('vollInhalt').innerHTML=d.mime.startsWith('image/')?'<img alt="" src="'+url(d)+'">':'<iframe title="PDF" src="'+url(d)+'"></iframe>';
+  $('voll').hidden=false;
+}
+$('vollZu').onclick=()=>{$('voll').hidden=true;$('vollInhalt').innerHTML=''};
+async function teile(liste,text){
+  const files=liste.map(d=>new File([d.bytes],dateiname(d),{type:d.mime}));
+  teiltGerade=true;
+  try{
+    if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:text,text})}
+    else{for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
+  }catch(e){}finally{setTimeout(()=>teiltGerade=false,1500)}
+}
+$('vollTeilen').onclick=()=>aktuell&&teile([aktuell],(TYPEN[aktuell.typ]||TYPEN.sonstiges).n);
+$('vollLaden').onclick=()=>{if(!aktuell)return;const a=document.createElement('a');a.href=url(aktuell);a.download=dateiname(aktuell);a.click()};
+$('vollLoeschen').onclick=async()=>{
+  if(!aktuell)return;$('vollLoeschen').textContent=$('vollLoeschen').dataset.sicher?'🗑':'Wirklich löschen?';
+  if(!$('vollLoeschen').dataset.sicher){$('vollLoeschen').dataset.sicher='1';return}
+  delete $('vollLoeschen').dataset.sicher;await rohDel(aktuell.id);$('voll').hidden=true;await ladeDoks();zeichneDoks();
+};
+function teileCheckin(){
+  const neu=t=>doks.find(d=>d.typ===t);const l=['pass','einreise','visum','tdac'].map(neu).filter(Boolean);
+  if(!l.length){alert('Speichere zuerst Passseite und Einreisestempel.');return}
+  teile(l,'Check-in: Reisepass und Einreisestempel');
+}
+$('checkin').onclick=teileCheckin;
+
+/* Sicherung (bleibt verschlüsselt, nur mit PIN lesbar) */
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function b64gross(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+$('sichern').onclick=async()=>{
+  const roh=await alleRoh(),salz=await metaGet('salz'),pr=await metaGet('pruef');
+  const daten={art:'luxfox-tresor',v:1,iter:ITER,salz:b64(salz),pruef:{iv:b64(pr.iv),ct:b64gross(pr.ct)},doks:roh.map(r=>({id:r.id,iv:b64(r.iv),ct:b64gross(r.ct)}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(daten)],{type:'application/octet-stream'}));
+  a.download='Tresor_Sicherung_'+new Date().toISOString().slice(0,10)+'.luxfox';a.click();
+};
+$('einlesen').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());if(d.art!=='luxfox-tresor')throw 0;
+    const salz=ub(d.salz);
+    // Die Sicherung muss sich mit der aktuellen PIN öffnen lassen
+    const pin=prompt('PIN der Sicherung (6 Ziffern):');if(!pin)return;
+    const k=await leite(pin,salz);await entschl(k,ub(d.pruef.iv),ub(d.pruef.ct));
+    let n=0;for(const x of d.doks){try{const {kopf,bytes}=entpacke(await entschl(k,ub(x.iv),ub(x.ct)));const p=await verschl(schluessel,packe(kopf,bytes));await rohSet({id:x.id,iv:p.iv,ct:p.ct});n++}catch(e){}}
+    await ladeDoks();zeichneDoks();alert(n+' Dokumente eingelesen.');
+  }catch(err){alert('Sicherung konnte nicht geöffnet werden (falsche PIN oder falsche Datei).')}
+};
+
+/* PIN ändern: alles mit neuer PIN neu verschlüsseln */
+$('pinNeu').onclick=()=>{$('offen').hidden=true;$('pinKarte').hidden=false;modus='aendern';$('pinTitel').textContent='Neue 6-stellige PIN festlegen';hinweis('')};
+async function neuVerschluesseln(pin){
+  const salz=crypto.getRandomValues(new Uint8Array(16)),k=await leite(pin,salz);
+  const alt=doks.slice();
+  for(const d of alt){const {id,bytes,...kopf}=d;const p=await verschl(k,packe(kopf,bytes));await rohSet({id,iv:p.iv,ct:p.ct})}
+  const p=await verschl(k,enc.encode('LUXFOX-OK'));await metaSet('salz',salz);await metaSet('pruef',{iv:p.iv,ct:p.ct});
+  schluessel=k;await oeffne();
+}
+
+/* Start */
+if(!window.crypto||!crypto.subtle){$('schutzText').textContent='Dieser Browser kann nicht sicher verschlüsseln. Bitte Chrome oder Safari aktuell verwenden.';$('tasten').hidden=true}
+zustand();zeigeVisa();
+const q=new URLSearchParams(location.search);if(q.get('zeige')||q.get('teile'))tab('tresor');
+if(location.hash==='#tresor')tab('tresor');
+try{injectFooter()}catch(e){}
+</script>
+</body></html>
