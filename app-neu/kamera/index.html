@@ -200,11 +200,24 @@ function ausschnitt(sc,frei){
   x.putImageData(d,0,0);
   return c;
 }
+// Kleines ฿ hinter großer Zahl ("69฿") liest die Texterkennung als Ziffer ("696").
+// Erkennbar am Zeichen: das letzte ist deutlich niedriger als die Ziffern davor → wird zu " ฿".
+function bahtZeichen(l){
+  if(!l.words||!l.words.length) return l.text;
+  return l.words.map(w=>{
+    const sy=w.symbols||[];
+    if(/^\d{2,5}$/.test(w.text)&&sy.length===w.text.length&&sy.length>=3){
+      const h=sy.map(q=>q.bbox.y1-q.bbox.y0),vor=h.slice(0,-1),min=Math.min(...vor);
+      if(min>0&&h[h.length-1]<min*0.7) return w.text.slice(0,-1)+' ฿';
+    }
+    return w.text;
+  }).join(' ');
+}
 async function lies(sc,frei){
   const r=await worker.recognize(ausschnitt(sc,frei),{},{blocks:true,text:true});
   const z=[];
   for(const b of r.data.blocks||[]) for(const pa of b.paragraphs) for(const l of pa.lines){
-    const bb=l.bbox;z.push({text:l.text,bbox:{x0:bb.x0/sc,y0:bb.y0/sc,x1:bb.x1/sc,y1:bb.y1/sc}});
+    const bb=l.bbox;z.push({text:bahtZeichen(l),bbox:{x0:bb.x0/sc,y0:bb.y0/sc,x1:bb.x1/sc,y1:bb.y1/sc}});
   }
   return {z,text:r.data.text};
 }

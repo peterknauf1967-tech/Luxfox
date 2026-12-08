@@ -77,8 +77,11 @@
 
   /* Eine Zeile → Tokens {v, art:'preis'|'menge'|'zahl', stark, einheit, pro, i}
      pro=true: "159 บาท/กก." oder "กิโลละ 50" = Preis für 1 Einheit */
+  // Telefonnummern ganz ausblenden (auch mit Leerzeichen: "062 302 8485", "+66 96 296 1811")
+  const TELEFON = /(?:\+\s?66|\b0)\d{1,2}[\s.\-\/]{0,2}\d{3}[\s.\-\/]{0,2}\d{3,4}\b/g;
+
   function zeile(text) {
-    const s = normal(text), out = [];
+    const s = normal(text).replace(TELEFON, m => ' '.repeat(m.length)), out = [];
     let m; ZAHL.lastIndex = 0;
     while ((m = ZAHL.exec(s))) {
       const ganz = m[1], dez = m[2];
@@ -106,7 +109,9 @@
         // "กิโลละ 50" · "ขีดละ 25"
         const la = vor.match(new RegExp(EINHEIT_RE + '\\s?ละ\\s*$', 'i'));
         if (la) { t.pro = einheitVon(la[1]); t.stark = true; }
-        if (/^\s?(?:%|ปี|year|ml|cm|mm)/i.test(nach)) continue;      // Prozent, Jahr usw.
+        if (/^\s?(?:%|°|€|EUR|ปี|year|ml|cm|mm)/i.test(nach)) continue;   // Prozent, Grad, Euro, Jahr usw.
+        if (/[-–]\s?$/.test(vor) && /°/.test(nach)) continue;            // "-30°C"
+        if (!t.stark && /^0\d/.test(ganz)) continue;                   // "062" = Vorwahl, kein Preis
         // Großer Preis allein in der Zeile, beginnt mit 8: oft ist das 8 ein falsch gelesenes ฿
         if (!t.stark && /^8\d{2,3}$/.test(ganz) && s.trim() === m[0]) t.alt = parseFloat(ganz.slice(1));
       }
@@ -154,7 +159,10 @@
     // Zahlen, die anderswo als Menge erkannt wurden (z. B. "500" und "500 กรัม"), sind kein Preis
     const preise = alle.filter(t => t.art === 'preis' && t.v >= 1 && t.v <= 100000 && !(!t.stark && mengenWerte.has(t.v)));
     const starke = preise.filter(t => t.stark);
-    let nutz = starke.length ? starke : preise.filter(t => Number.isInteger(t.v) && t.v >= 5 && t.v <= 9999);
+    // Ohne sicheren Preis nur Zahlen in großer Schrift (Kleingedrucktes sind Mengen, Zeiten, Hausnummern)
+    const hZ = t => hoch(zeilen[t.zi]);
+    let nutz = starke.length ? starke
+      : preise.filter(t => Number.isInteger(t.v) && t.v >= 5 && t.v <= 9999 && (!maxH || hZ(t) >= maxH * 0.6)).slice(0, 2);
     // doppelte Werte zusammenfassen
     const gesehen = new Set();
     nutz = nutz.filter(t => !gesehen.has(t.v) && gesehen.add(t.v));
