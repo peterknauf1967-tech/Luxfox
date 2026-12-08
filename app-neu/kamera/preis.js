@@ -72,7 +72,8 @@
 
   const ZAHL = /(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,](\d{1,2})(?!\d))?/g;
   const PREIS_VOR = /(?:฿|THB|B|ß|บาท)\s*$/;
-  const PREIS_NACH = /^\s*(?:฿|บาท|บ\.|THB|\.?-|,-|\.?=)/;
+  // ".-" / ",-" / "=" nur, wenn keine Ziffer folgt (sonst Telefon 062-302-8485 oder Zeitspanne 10.30-22.00)
+  const PREIS_NACH = /^\s*(?:฿|บาท|บ\.|THB|\.?-(?!\s?\d)|,-(?!\s?\d)|\.?=(?!\s?\d))/;
 
   /* Eine Zeile → Tokens {v, art:'preis'|'menge'|'zahl', stark, einheit, pro, i}
      pro=true: "159 บาท/กก." oder "กิโลละ 50" = Preis für 1 Einheit */
@@ -86,13 +87,18 @@
       if (!(v > 0)) continue;
       const vor = s.slice(Math.max(0, m.index - 8), m.index);
       const nach = s.slice(m.index + m[0].length);
+      // Teil einer Telefonnummer, Uhrzeit oder Zeitspanne: 062-302-8485 · 10:30 · 10.30-22.00 · 0 2-8485
+      if (/\d\s?[-–:]\s?$/.test(vor) || /^\s?[-–:]\s?\d/.test(nach)) continue;
+      if (/^\s?(?:น\.|นาฬิกา|โมง|h\b|Uhr|am\b|pm\b)/i.test(nach)) continue;
       const einh = nach.match(new RegExp('^\\s?' + EINHEIT_RE, 'i'));
       const t = { v, i: m.index, len: m[0].length, roh: m[0] };
       if (einh && !PREIS_NACH.test(nach)) {
         t.art = 'menge'; t.einheit = einheitVon(einh[1]);
       } else {
         t.art = 'preis';
-        t.stark = PREIS_VOR.test(vor) || PREIS_NACH.test(nach) || !!dez;
+        // "59." am Zeilenende = Thai-Preisschreibweise "59.-", Strich von der Texterkennung verschluckt
+        const punktEnde = !dez && /^\.\s*$/.test(nach);
+        t.stark = PREIS_VOR.test(vor) || PREIS_NACH.test(nach) || punktEnde || !!dez;
         // Preis pro Einheit: "159 บาท/กก." · "159/kg" · "159 บาท ต่อ กก."
         const rest = nach.replace(PREIS_NACH, '');
         const pro = rest.match(new RegExp('^\\s?(?:/|ต่อ)\\s?' + EINHEIT_RE, 'i'));
@@ -154,7 +160,7 @@
     nutz = nutz.filter(t => !gesehen.has(t.v) && gesehen.add(t.v));
 
     const erg = nutz.map(p => {
-      const e = { thb: p.v, eur: p.v / kurs, stark: !!p.stark, vermutet: !!p.vermutet, bbox: p.bbox, roh: p.roh };
+      const e = { thb: p.v, eur: p.v / kurs, stark: !!p.stark, vermutet: !!p.vermutet, bbox: p.bbox, roh: p.roh, h: p.bbox ? p.bbox.y1 - p.bbox.y0 : 0 };
       if (p.pro) {
         e.menge = { v: 1, einheit: p.pro };
         Object.assign(e, rechnePro(p.v, inGrund({ v: 1, einheit: p.pro }), kurs));
@@ -167,7 +173,8 @@
       }
       return e;
     });
-    erg.sort((a, b) => (b.stark - a.stark) || (b.thb - a.thb));
+    // Größte Schrift zuerst: der Hauptpreis steht auf Schildern fast immer am größten
+    erg.sort((a, b) => (b.stark - a.stark) || (b.h - a.h) || (b.thb - a.thb));
     return { erg, woerter: [...woerter.entries()].map(([th, e]) => ({ th, e, de: BEDEUTUNG[e].de, en: BEDEUTUNG[e].en })) };
   }
 

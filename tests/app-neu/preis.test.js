@@ -1,0 +1,22 @@
+// Prüft die Preis-Erkennung der Preis-Kamera. Aufruf: node tests/app-neu/preis.test.js
+const P = require('../../app-neu/kamera/preis.js');
+const K = 36.78; let fehler = 0;
+function z(...zeilen) { return zeilen.map((t, i) => ({ text: Array.isArray(t) ? t[0] : t, bbox: { x0: 0, y0: i * 100, x1: 500, y1: i * 100 + (Array.isArray(t) ? t[1] : 30) } })); }
+function pruef(name, zeilen, erwartet) {
+  const a = P.analysiere(zeilen, K), ist = a.erg.map(e => e.thb + (e.menge ? '/' + e.menge.v + e.menge.einheit.e : '') + (e.pro ? '' : ''));
+  const ok = JSON.stringify(ist) === JSON.stringify(erwartet);
+  if (!ok) fehler++;
+  console.log((ok ? 'OK   ' : 'FEHL ') + name + ' → ' + JSON.stringify(ist) + (ok ? '' : '  erwartet ' + JSON.stringify(erwartet)));
+}
+pruef('Mango 500 g', z('มะม่วง', '500 กรัม', '฿45'), ['45/500g']);
+pruef('Schwein pro kg', z('หมูสามชั้น', '159 บาท/กก.'), ['159/1kg']);
+pruef('Milch 1 Liter', z('นมสด', '1 ลิตร', '52.-'), ['52/1l']);
+pruef('Orange kiloweise', z('ส้ม', 'กิโลละ 60'), ['60/1kg']);
+// Tischaufsteller Smoothie Lab (Peters Test am S24, 08.12.2026): nur 59 ฿, keine Telefonnummer/Uhrzeit
+pruef('Tischaufsteller 59.-', z(
+  'อเมริกาโน่ หรือ ดับเบิ้ลเอสเปรสโซ่', 'ร้อนหรือเย็น ราคาเดียว + วาฟเฟิลหัวใจอบสด 1 ชิ้น', ['59.', 80],
+  '062-302-8485', 'LINE: phatchareeporn1982 · เปิด อ.-อา. 10:30-22:00 (จันทร์หยุด)', '82-100 อ อ า .10.30-2200'), ['59/1stk']);
+pruef('Preis mit Strich 59.-', z(['59.-', 80], '65.-'), ['59', '65']);
+pruef('Telefon allein', z('062-302-8485'), []);
+pruef('Öffnungszeit', z('เปิด 10:30 - 22:00 น.'), []);
+console.log(fehler ? fehler + ' Fehler' : 'Alle Tests bestanden'); process.exit(fehler ? 1 : 0);
