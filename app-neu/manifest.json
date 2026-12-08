@@ -1,7 +1,7 @@
 {
   "id": "/app-neu/",
-  "name": "Euro-Baht-Rechner NEU",
-  "short_name": "€ ⇄ ฿ NEU",
+  "name": "Euro-Baht-Rechner",
+  "short_name": "€ ⇄ ฿ Rechner",
   "description": "Euro in Baht und Baht in Euro umrechnen, auch offline.",
   "lang": "de",
   "start_url": "/app-neu/",
