@@ -222,6 +222,15 @@ async function lies(sc,frei){
   return {z,text:r.data.text};
 }
 
+// Ruhige Anzeige: ein Wert erscheint erst, wenn er in 2 der letzten 3 Durchläufe erkannt wurde.
+// "696" fällt weg, wenn zugleich "69 ฿" sicher erkannt ist (das ฿ wurde als 6 gelesen).
+const verlauf=[];
+function ruhig(erg){
+  verlauf.push(erg);if(verlauf.length>3) verlauf.shift();
+  const zahl=v=>verlauf.filter(e=>e.some(x=>x.thb===v)).length;
+  const sicher=new Set(verlauf.flat().filter(x=>x.stark).map(x=>String(x.thb)));
+  return erg.filter(e=>zahl(e.thb)>=2&&!(!e.stark&&[...sicher].some(s=>String(e.thb).length===s.length+1&&String(e.thb).startsWith(s))));
+}
 async function scanne(){
   // Zwei Größen (feine Schrift / große Preise), bei leerem Ergebnis zusätzlich ohne dunklen Rand
   const voll=Math.min(1,1100/roi.w),halb=voll*0.5;
@@ -235,6 +244,7 @@ async function scanne(){
     if(z&&e.roh){const i=Preis.normal(z.text).indexOf(e.roh);if(i>=0){const w=z.bbox.x1-z.bbox.x0,n=Math.max(1,z.text.length);e.bbox={x0:z.bbox.x0+w*i/n,y0:z.bbox.y0,x1:z.bbox.x1,y1:z.bbox.y1}}}
   }
   window.__letzteErkennung={text,erg:a};
+  a.erg=ruhig(a.erg);
   if(a.erg.length){anzeige=a;anzeige.zeit=Date.now();liste();sprich();status('Erkannt. Weiter auf ein anderes Schild halten.')}
   else if(Date.now()-(anzeige.zeit||0)>2500){anzeige={erg:[],woerter:[]};liste();status('Halte das Preisschild in den gelben Rahmen.')}
 }

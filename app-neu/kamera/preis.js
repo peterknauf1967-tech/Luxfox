@@ -161,8 +161,11 @@
     const starke = preise.filter(t => t.stark);
     // Ohne sicheren Preis nur Zahlen in großer Schrift (Kleingedrucktes sind Mengen, Zeiten, Hausnummern)
     const hZ = t => hoch(zeilen[t.zi]);
-    let nutz = starke.length ? starke
-      : preise.filter(t => Number.isInteger(t.v) && t.v >= 5 && t.v <= 9999 && (!maxH || hZ(t) >= maxH * 0.6)).slice(0, 2);
+    // Sichere Preise: nur die in großer Schrift (halb so hoch wie der größte sichere Preis oder mehr)
+    const maxS = Math.max(0, ...starke.map(hZ));
+    let nutz = starke.length ? starke.filter(t => !maxS || hZ(t) >= maxS * 0.5)
+      : preise.filter(t => Number.isInteger(t.v) && t.v >= 5 && t.v <= 9999 && (!maxH || hZ(t) >= maxH * 0.6))
+          .sort((a, b) => hZ(b) - hZ(a)).slice(0, 1);
     // doppelte Werte zusammenfassen
     const gesehen = new Set();
     nutz = nutz.filter(t => !gesehen.has(t.v) && gesehen.add(t.v));

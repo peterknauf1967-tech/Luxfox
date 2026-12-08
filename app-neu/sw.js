@@ -1,7 +1,7 @@
 /* Euro-Baht-Rechner NEU: Service Worker nur für /app-neu/.
    Fasst ausschließlich Caches mit eigenem Präfix an (alte App: "fx-app-..."). */
 const PREFIX = 'rechner-neu-';
-const CACHE = PREFIX + 'v4';
+const CACHE = PREFIX + 'v5';
 const BASIS = '/app-neu/';
 // Preis-Kamera: Seite + kleine Skripte sofort, Texterkennung (ca. 12 MB) beim ersten Öffnen der Kamera
 const KAMERA = BASIS + 'kamera/';

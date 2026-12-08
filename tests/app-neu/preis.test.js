@@ -16,7 +16,7 @@ pruef('Orange kiloweise', z('ส้ม', 'กิโลละ 60'), ['60/1kg']);
 pruef('Tischaufsteller 59.-', z(
   'อเมริกาโน่ หรือ ดับเบิ้ลเอสเปรสโซ่', 'ร้อนหรือเย็น ราคาเดียว + วาฟเฟิลหัวใจอบสด 1 ชิ้น', ['59.', 80],
   '062-302-8485', 'LINE: phatchareeporn1982 · เปิด อ.-อา. 10:30-22:00 (จันทร์หยุด)', '82-100 อ อ า .10.30-2200'), ['59/1stk']);
-pruef('Preis mit Strich 59.-', z(['59.-', 80], '65.-'), ['59', '65']);
+pruef('Preis mit Strich 59.-, alter Preis klein', z(['59.-', 80], '65.-'), ['59']);
 pruef('Telefon allein', z('062-302-8485'), []);
 pruef('Öffnungszeit', z('เปิด 10:30 - 22:00 น.'), []);
 // Mocktail-Schild (08.12.2026 21:03): "69฿" – ฿ als kleine Ziffer gelesen wird in index.html zu " ฿"
