@@ -3,6 +3,7 @@
 <title>Expat-Tools – Apps für Auswanderer in Südostasien</title>
 <meta name="description" content="Kostenlose kleine Apps für deutschsprachige Auswanderer in Thailand, Vietnam, Kambodscha und Laos: Währung, Visum, Gesundheit, Alltag.">
 <link rel="stylesheet" href="shared/shared.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 </head><body>
 <header class="app"><h1>🌴 Expat-Tools</h1><p>Kleine Helfer für Auswanderer in Thailand · Vietnam · Kambodscha · Laos</p></header>
 <div class="wrap"><main>
@@ -49,5 +50,6 @@ var h="";apps.forEach(function(a){
 });
 document.getElementById('tiles').innerHTML=h;
 injectBlend('main');injectFooter();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})}
 </script>
 </body></html>

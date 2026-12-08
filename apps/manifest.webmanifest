@@ -1,0 +1,23 @@
+{
+  "id": "/apps/",
+  "name": "Expat-Tools – Helfer für Thailand",
+  "short_name": "Expat-Tools",
+  "description": "Kostenlose kleine Apps für deutschsprachige Auswanderer in Thailand: Visum, Währung, Gesundheit, Alltag.",
+  "lang": "de",
+  "start_url": "/apps/",
+  "scope": "/apps/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0d9488",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Visum-Tracker", "url": "/apps/apps/visum-tracker.html" },
+    { "name": "Euro-Baht-Rechner", "url": "/app-neu/" },
+    { "name": "Notfallkarte", "url": "/apps/apps/notfallkarte.html" }
+  ]
+}
