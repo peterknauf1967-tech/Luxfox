@@ -16,7 +16,7 @@ Jede Claude-Sitzung (Cloud, Laptop, Handy) schreibt eine Memos-Notiz mit Tag **`
 Kopf `# 🧾 Sitzung JJJJ-MM-TT HH:MM – Thema`, dann **Besprochen · Erledigt · Offen** (offene Punkte als `- [ ]`), Link zur Sitzung (claude.ai/code/session_…), Commits.
 - **Nicht erst am Schluss** – Sitzungen brechen oft ohne Abschluss ab. Notiz anlegen, sobald etwas Wichtiges fertig ist, danach dieselbe Notiz fortschreiben (UpdateMemo), eine Notiz je Sitzung.
 - Memos = Stand (LEITFADEN 3.0). Dauerhaftes Wissen weiter nach Notion bzw. in diese CLAUDE.md – die Sitzungsnotiz verlinkt nur.
-- **Aufräumdienst** (geplante Aufgabe „Memos Aufräumdienst #sitzung“, So 19:47 Bangkok): liest alle `#sitzung`-Notizen; alles erledigt (keine `- [ ]` offen, nichts Neueres widerspricht) → **archivieren (state ARCHIVED), nie löschen**; offene Punkte älter als 14 Tage → Sammelnotiz `#sitzung/offen` an Peter. Archivierte bleiben suchbar (Memos → Archiv).
+- **Aufräumdienst** (geplante Aufgabe „Memos Aufräumdienst #sitzung“, So 19:47 Bangkok): liest alle `#sitzung`-Notizen; alles erledigt (keine `- [ ]` offen, nichts Neueres widerspricht) → **archivieren (state ARCHIVED), nie löschen**; offene Punkte älter als 14 Tage → Sammelnotiz mit Tag `#aufraeumdienst` (nicht `#sitzung`, sonst zählt sie mit), Push an Peter. Archivierte bleiben suchbar (Memos → Archiv).
 
 ## 100blend — Produkt- & Betriebsstrategie (Erkenntnisse, Stand 06.06.2026)
 
