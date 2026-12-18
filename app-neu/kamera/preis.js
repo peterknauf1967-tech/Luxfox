@@ -57,7 +57,9 @@
 
   // OCR-Text säubern: Thai-Ziffern, typische Verwechsler zwischen Ziffern
   function normal(s) {
-    s = String(s).replace(/[๐-๙]/g, c => String(THAI_ZIFFERN.indexOf(c)));
+    // Kleines ฿ hinter der Zahl liest die Texterkennung oft als Thai-Null "๐" oder als "s" ("69 ๐", "89s") – Peters Test 18.12.2026
+    s = String(s).replace(/(\d)\s?๐(?![๐-๙])/g, '$1 ฿');
+    s = s.replace(/[๐-๙]/g, c => String(THAI_ZIFFERN.indexOf(c)));
     s = s.replace(/(?<=\d)[oO](?=\d)/g, '0').replace(/(?<=\d)[lI|](?=\d)/g, '1');
     s = s.replace(/[“”"']/g, '').replace(/\s+/g, ' ');
     // Texterkennung trennt Thai oft Zeichen für Zeichen ("ก ร ั ม", "บ า ท") → Leerzeichen zwischen Thai-Zeichen weg (18.12.2026)
@@ -75,7 +77,7 @@
   const ZAHL = /(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,](\d{1,2})(?!\d))?/g;
   const PREIS_VOR = /(?:฿|THB|B|ß|บาท|ร?าคา|ราคาพิเศษ|เพียง|Price|price)\s*:?\s*$/;
   // ".-" / ",-" / "=" nur, wenn keine Ziffer folgt (sonst Telefon 062-302-8485 oder Zeitspanne 10.30-22.00)
-  const PREIS_NACH = /^\s*(?:฿|บาท|บา(?!\S)|บ\.|THB|\.?-(?!\s?\d)|,-(?!\s?\d)|\.?=(?!\s?\d))/;
+  const PREIS_NACH = /^\s*(?:฿|บาท|บา(?!\S)|บ\.|THB|[sSB](?![a-zA-Z])|ß|\.-(?!\s?\d)|-\s*$|,-(?!\s?\d)|\.?=(?!\s?\d))/;
 
   /* Eine Zeile → Tokens {v, art:'preis'|'menge'|'zahl', stark, einheit, pro, i}
      pro=true: "159 บาท/กก." oder "กิโลละ 50" = Preis für 1 Einheit */
