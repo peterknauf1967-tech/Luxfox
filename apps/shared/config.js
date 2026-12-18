@@ -25,7 +25,7 @@ window.DS_CONFIG = {
      status: "offen" = Anfrage läuft, Link folgt
      Bei "offen" wird der Button dezent deaktiviert. */
   affiliate: {
-    wise:        { status: "live", url: "https://wise.prf.hn/click/camref:1011l5INfp" },
+    wise:        { status: "offen", url: "" }, // Partnerize hat Wise am 18.12.2026 abgelehnt, alter Link camref:1011l5INfp zeigt „Invalid Link“
     safetywing:  { status: "live", url: "https://safetywing.com/?referenceID=26557404&utm_source=26557404&utm_medium=Ambassador" },
     airalo:      { status: "offen", url: "[AIRALO-LINK]" },
     nordvpn:     { status: "live", url: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=152036" },
