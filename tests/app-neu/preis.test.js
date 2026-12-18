@@ -22,4 +22,8 @@ pruef('Öffnungszeit', z('เปิด 10:30 - 22:00 น.'), []);
 // Mocktail-Schild (08.12.2026 21:03): "69฿" – ฿ als kleine Ziffer gelesen wird in index.html zu " ฿"
 pruef('Mocktail 69 ฿', z('สตรอว์เบอร์รี่-ส้ม', ['69 ฿', 77], 'Here or to go', 'แช่แข็งที่ -30°C · ไม่เติมน้ำตาล', 'อ.-อา. 10:30-22:00 · LINE 062 302 8485'), ['69']);
 pruef('Ohne ฿ nur große Schrift', z(['69', 77], 'LINE 062 302 8485', '-30°C', ['ร้าน 7', 20]), ['69']);
+// Kamera-Test 18.12.2026: "ราคา 35 บาท" wurde als "าคา 35 บา" gelesen, dazu Rauschen "| 9"
+pruef('ราคา 35 บา (abgeschnitten)', z(['าคา 35 บา', 110], '500 กรัม', ['| 9', 130]), ['35/500g']);
+pruef('Thai Zeichen einzeln (echte Kamera-Ausgabe)', z(['า ค า 35 บ า', 80], ['500 ก ร ั ม', 57], ['|', 302], ['| 9', 302]), ['35/500g']);
+pruef('ราคา ohne Einheit', z(['ราคา 45', 90]), ['45']);
 console.log(fehler ? fehler + ' Fehler' : 'Alle Tests bestanden'); process.exit(fehler ? 1 : 0);

@@ -60,6 +60,8 @@
     s = String(s).replace(/[๐-๙]/g, c => String(THAI_ZIFFERN.indexOf(c)));
     s = s.replace(/(?<=\d)[oO](?=\d)/g, '0').replace(/(?<=\d)[lI|](?=\d)/g, '1');
     s = s.replace(/[“”"']/g, '').replace(/\s+/g, ' ');
+    // Texterkennung trennt Thai oft Zeichen für Zeichen ("ก ร ั ม", "บ า ท") → Leerzeichen zwischen Thai-Zeichen weg (18.12.2026)
+    s = s.replace(/([\u0E00-\u0E7F])\s+(?=[\u0E00-\u0E7F])/g, '$1');
     return s;
   }
 
@@ -71,9 +73,9 @@
   }
 
   const ZAHL = /(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,](\d{1,2})(?!\d))?/g;
-  const PREIS_VOR = /(?:฿|THB|B|ß|บาท)\s*$/;
+  const PREIS_VOR = /(?:฿|THB|B|ß|บาท|ร?าคา|ราคาพิเศษ|เพียง|Price|price)\s*:?\s*$/;
   // ".-" / ",-" / "=" nur, wenn keine Ziffer folgt (sonst Telefon 062-302-8485 oder Zeitspanne 10.30-22.00)
-  const PREIS_NACH = /^\s*(?:฿|บาท|บ\.|THB|\.?-(?!\s?\d)|,-(?!\s?\d)|\.?=(?!\s?\d))/;
+  const PREIS_NACH = /^\s*(?:฿|บาท|บา(?!\S)|บ\.|THB|\.?-(?!\s?\d)|,-(?!\s?\d)|\.?=(?!\s?\d))/;
 
   /* Eine Zeile → Tokens {v, art:'preis'|'menge'|'zahl', stark, einheit, pro, i}
      pro=true: "159 บาท/กก." oder "กิโลละ 50" = Preis für 1 Einheit */
@@ -164,7 +166,7 @@
     // Sichere Preise: nur die in großer Schrift (halb so hoch wie der größte sichere Preis oder mehr)
     const maxS = Math.max(0, ...starke.map(hZ));
     let nutz = starke.length ? starke.filter(t => !maxS || hZ(t) >= maxS * 0.5)
-      : preise.filter(t => Number.isInteger(t.v) && t.v >= 5 && t.v <= 9999 && (!maxH || hZ(t) >= maxH * 0.6))
+      : preise.filter(t => Number.isInteger(t.v) && t.v >= 10 && t.v <= 9999 && (!maxH || hZ(t) >= maxH * 0.6))
           .sort((a, b) => hZ(b) - hZ(a)).slice(0, 1);
     // doppelte Werte zusammenfassen
     const gesehen = new Set();

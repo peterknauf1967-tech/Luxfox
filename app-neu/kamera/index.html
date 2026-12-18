@@ -238,6 +238,8 @@ async function scanne(){
   let zeilen=A.z.concat(B.z),text=A.text+'\n'+B.text;
   let a=Preis.analysiere(zeilen,(kurs||RICHTWERT).rate);
   if(!a.erg.some(e=>e.stark)){const C=await lies(halb,true);zeilen=zeilen.concat(C.z);text+='\n'+C.text;a=Preis.analysiere(zeilen,(kurs||RICHTWERT).rate)}
+  // Schild sehr nah an der Kamera: Ziffern zu groß für die Texterkennung → zusätzlich stark verkleinert lesen (18.12.2026)
+  if(!a.erg.some(e=>e.stark)){const D=await lies(voll*0.25,true);zeilen=zeilen.concat(D.z);text+='\n'+D.text;a=Preis.analysiere(zeilen,(kurs||RICHTWERT).rate)}
   // Lage der Zahl im Zeilentext schätzen (für das Euro-Schild im Bild)
   for(const e of a.erg){
     const z=zeilen.find(z=>z.bbox===e.bbox);
