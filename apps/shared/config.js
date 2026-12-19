@@ -10,7 +10,7 @@
 window.DS_CONFIG = {
 
   /* ---- 0. VERSION (bei jeder Änderung hochzählen) ---- */
-  version: "2.1.1 · 14.12.2026",
+  version: "2.1.2 · 19.12.2026",
 
   /* ---- 1. FIRMENDATEN (für Impressum) ---- */
   firma: {
@@ -36,7 +36,7 @@ window.DS_CONFIG = {
     twelvego:    { status: "offen", url: "[12GO-AGENT-LINK]" },
     klook:       { status: "offen", url: "[KLOOK-LINK]" },
     getyourguide:{ status: "offen", url: "[GETYOURGUIDE-LINK]" },
-    careconcept: { status: "offen", url: "[CARE-CONCEPT-LINK]" },
+    careconcept: { status: "live", url: "https://www.care-concept.de/krankenversicherung/vergleich/reiseversicherung.php?vmnr=9020370083" }, // Tippgeber-Vertrag aktiv seit 15.12.2026, Link aus Partnerseite „Direkte Kooperation“
     agoda:       { status: "offen", url: "[AGODA-LINK]" },
     lazada:      { status: "offen", url: "[LAZADA-INVOLVE-ASIA-LINK]" },
     shopee:      { status: "offen", url: "[SHOPEE-LINK]" },
@@ -84,11 +84,12 @@ window.DS_CONFIG = {
   partnerTexte: {
     safetywing: "🏥 Krankenversicherung für Thailand, monatlich kündbar: SafetyWing",
     saily:      "📱 eSIM für Thailand, 10 % Rabatt mit Code special10: Saily",
-    nordvpn:    "🛡️ Online-Banking im Hotel- oder Café-WLAN absichern: NordVPN"
+    nordvpn:    "🛡️ Online-Banking im Hotel- oder Café-WLAN absichern: NordVPN",
+    careconcept:"🏥 Auslandskrankenversicherung für Deutsche in Thailand: Care Concept"
   },
   partnerTipps: {
-    "auswanderer-checkliste": ["safetywing","saily"],
-    "visum-tracker":          ["safetywing"],
+    "auswanderer-checkliste": ["careconcept","safetywing"],
+    "visum-tracker":          ["careconcept","safetywing"],
     "roller-versicherung":    ["safetywing"],
     "notfallkarte":           ["safetywing"],
     "medikamenten-uebersetzer":["safetywing"],
