@@ -10,7 +10,7 @@
 window.DS_CONFIG = {
 
   /* ---- 0. VERSION (bei jeder Änderung hochzählen) ---- */
-  version: "2.1.2 · 19.12.2026",
+  version: "2.1.3 · 26.12.2026",
 
   /* ---- 1. FIRMENDATEN (für Impressum) ---- */
   firma: {

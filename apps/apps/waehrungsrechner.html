@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../shared/shared.css"></head><body>
 <header class="app"><a class="home" href="../index.html">←</a><h1>💱 Währungsrechner</h1><p>EUR · THB · VND · KHR · LAK</p></header>
 <div class="wrap"><main>
+<a class="btn" href="/app-neu/kamera/" style="display:block;text-align:center;margin-bottom:14px">📷 Baht-Preise mit der Kamera scannen</a>
 <div class="card">
   <label>Betrag</label><input id="amt" type="number" inputmode="decimal" value="100" oninput="calc()">
   <div class="grid two">
@@ -49,6 +50,8 @@ function upd(){document.getElementById('stand').textContent='aktualisiere…';
       dsSave('rates',rates);dsSave('rates_stand','online '+(d.date||'')+' (THB/USD live, übrige Richtwerte)');showStand();buildEditor();calc();}
   }).catch(function(){document.getElementById('stand').textContent='Offline – gespeicherte Kurse aktiv.';});}
 fillSel();buildEditor();showStand();calc();
+// Kurs beim Öffnen automatisch laden; selbst eingetragene Kurse nicht überschreiben
+if(String(dsLoad('rates_stand','')).indexOf('manuell')!==0)upd();
 // Wise-Affiliate-Slot (aktiv sobald Link genehmigt)
 document.getElementById('wiseslot').innerHTML='<div class="card">'+affBtn('wise','💸 Günstig Geld nach Thailand senden mit Wise')+'<p class="muted">'+(DS_CONFIG.affiliateHinweis||'')+'</p></div>';
 injectBlend('main');injectFooter();
