@@ -75,21 +75,6 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://luxfox.net/shop.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://luxfox.net/wirkung.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://luxfox.net/nir-konzept.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
   <url><loc>https://luxfox.net/apps/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://luxfox.net/apps/apps/auswanderer-checkliste.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://luxfox.net/apps/apps/deutsche-adressen.html</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
