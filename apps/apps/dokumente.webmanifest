@@ -29,6 +29,10 @@
       "url": "/apps/apps/dokumente.html?zeige=pass"
     },
     {
+      "name": "Einreise vorbereiten",
+      "url": "/apps/apps/dokumente.html?einreise=1"
+    },
+    {
       "name": "Check-in: Pass + Einreise teilen",
       "url": "/apps/apps/dokumente.html?teile=checkin"
     }

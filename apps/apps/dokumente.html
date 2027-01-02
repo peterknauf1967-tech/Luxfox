@@ -51,6 +51,17 @@
 #voll .fuss{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#f1f5f9}
 #voll .fuss button{flex:1}
 .gesperrt-schutz{font-size:13px}
+/* Einreise + Vergleich */
+.feld{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:end;margin:10px 0}
+.feld label{grid-column:1/-1;margin:0}
+.feld input,.feld select{min-width:0}
+.feld button{padding:13px 12px;font-size:14px;min-width:96px}
+.feld small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.vergleich{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.vergleich th,.vergleich td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.vergleich th{color:var(--teal-dark)}
+.usp{margin:8px 0;padding-left:20px}.usp li{margin:6px 0}
+summary{cursor:pointer;font-weight:700;color:var(--teal-dark);padding:8px 0}
 button.secondary,label.btn.secondary{background:#fff;color:var(--teal-dark);border:1.5px solid var(--teal)}
 </style></head><body>
 <header class="app"><a class="home" href="../index.html">←</a><h1>🛂 Visa-Dokumente & Tresor</h1><p>Was du wirklich brauchst · sicher auf deinem Handy</p></header>
@@ -73,10 +84,33 @@ button.secondary,label.btn.secondary{background:#fff;color:var(--teal-dark);bord
     <p class="muted" id="tresorHinweis">✓ = liegt schon in deinem Tresor (nach dem Entsperren sichtbar).</p>
     <ul class="check" id="liste"></ul>
   </div>
+  <div class="card" id="usp">
+    <h3 style="margin-top:0">Warum dieser Tresor?</h3>
+    <p style="margin:6px 0"><b>Alle Papiere für dein Leben in Thailand an einem Ort, auf Deutsch, und nur auf deinem Handy.</b></p>
+    <ul class="usp">
+      <li><b>Sagt dir, was du brauchst:</b> Unterlagen für 11 Visa-Situationen, mit Quellen. Ein Haken zeigt, was du schon hast.</li>
+      <li><b>Bleibt bei dir:</b> kein Konto, keine Anmeldung, kein Server. Deine Dokumente liegen verschlüsselt auf deinem Handy.</li>
+      <li><b>Hilft im Alltag:</b> Pass und Einreisestempel beim Hotel-Check-in zeigen oder teilen. Zeigen geht auch ohne Internet.</li>
+    </ul>
+    <details><summary>Und was ist mit THIM, der App der Immigration?</summary>
+      <p style="margin:6px 0">THIM ist die offizielle App der thailändischen Immigration. Damit gibst du deine Einreisekarte (TDAC) ab. Das kann und darf der Tresor nicht. <b>Der Tresor ersetzt THIM nicht, er bereitet dich darauf vor</b> und bewahrt danach die Bestätigung auf.</p>
+      <table class="vergleich">
+        <tr><th></th><th>Tresor</th><th>THIM</th></tr>
+        <tr><td>TDAC abgeben</td><td>nein, bereitet die Angaben vor</td><td>ja, offiziell</td></tr>
+        <tr><td>Sagt, welche Papiere dein Visum braucht</td><td>ja, auf Deutsch</td><td>nicht bekannt</td></tr>
+        <tr><td>Mietvertrag, TM30, Rentenbescheid, Versicherung aufbewahren</td><td>ja</td><td>nicht bekannt</td></tr>
+        <tr><td>Einrichten</td><td>6-stellige PIN</td><td>Pass scannen, Pass-Chip (NFC) lesen, Gesichtsabgleich</td></tr>
+        <tr><td>Wo liegen die Daten?</td><td>nur auf deinem Handy</td><td>gehen an die Immigration, das ist ihr Zweck</td></tr>
+        <tr><td>90-Tage-Meldung, Verlängerung</td><td>Liste der Unterlagen</td><td>angekündigt</td></tr>
+      </table>
+      <p class="quellen">Stand 02.01.2027, THIM ändert sich laufend. Quellen: <a href="https://www.thailandstarterkit.com/moving/thailands-thim-app-explained/" target="_blank" rel="noopener">thailandstarterkit.com</a> · <a href="https://nextstephuahin.com/thim-app-thailand-immigration-guide/" target="_blank" rel="noopener">nextstephuahin.com</a>. Der Tresor ist ein privates Angebot und gehört nicht zur Immigration.</p>
+    </details>
+    <button id="uspEinreise" style="width:100%;margin-top:8px">🛬 Einreise vorbereiten</button>
+  </div>
   <div class="card">
     <h3 style="margin-top:0">Immer gut zu wissen</h3>
     <div class="fakt">
-      <b>TDAC</b><span>Digitale Einreisekarte, Pflicht seit 1. Mai 2025, frühestens 3 Tage vor Ankunft online ausfüllen, kostenlos (tdac.immigration.go.th).</span>
+      <b>TDAC</b><span>Digitale Einreisekarte, Pflicht seit 1. Mai 2025, frühestens 3 Tage vor Ankunft online ausfüllen, kostenlos (tdac.immigration.go.th oder App THIM). Nur einen der beiden Wege nutzen.</span>
       <b>TM30</b><span>Adressmeldung macht Hotel bzw. Vermieter. Den Beleg brauchst du bei jeder Verlängerung, also abfotografieren.</span>
       <b>Bargeld</b><span>Mit Touristen- oder Non-Immigrant-Visum kann bei der Einreise ein Nachweis von 20.000 ฿ (Familie 40.000 ฿) verlangt werden.</span>
       <b>Landgrenze</b><span>Visafrei über Land höchstens 2× pro Kalenderjahr.</span>
@@ -97,6 +131,30 @@ button.secondary,label.btn.secondary{background:#fff;color:var(--teal-dark);bord
     <p class="muted gesperrt-schutz" id="schutzText">Deine Dokumente werden auf diesem Handy verschlüsselt gespeichert (AES-256). Nichts geht an einen Server. Ohne PIN kann niemand sie öffnen, der dein Handy in die Hand bekommt. Die PIN kann niemand zurücksetzen, auch wir nicht. Ehrlich gesagt: Gegen Fachleute, die den Handyspeicher auslesen und alle Zahlen durchprobieren, ist eine 6-stellige PIN zu kurz. Für Alltag, Hotel und verlorenes Handy reicht sie, zusammen mit der Bildschirmsperre deines Handys.</p>
   </div>
 
+  <div id="einreise" hidden>
+    <div class="card">
+      <h3 style="margin-top:0">🛬 Einreise vorbereiten</h3>
+      <p class="muted">Einmal ausfüllen, dann Feld für Feld in THIM oder auf die TDAC-Webseite kopieren. Wird automatisch verschlüsselt in deinem Tresor gespeichert.</p>
+      <div id="einHinweise"></div>
+      <div id="einFelder"></div>
+      <label for="datFormat">Datum kopieren als</label>
+      <select id="datFormat"><option value="jmt">Jahr/Monat/Tag (1980/12/31)</option><option value="tmj">Tag/Monat/Jahr (31/12/1980)</option></select>
+      <p class="muted" id="einStatus" role="status"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Jetzt abgeben</h3>
+      <p class="muted">Nimm nur einen Weg, sonst liegt die Karte doppelt vor. Beide sind kostenlos. Für die Ersteinrichtung von THIM brauchst du den echten Pass in der Hand, ein Foto davon reicht nicht.</p>
+      <div class="leiste">
+        <a class="btn" id="zuTdac" href="https://tdac.immigration.go.th" target="_blank" rel="noopener">🌐 TDAC-Webseite</a>
+        <a class="btn secondary" id="zuThim" href="https://play.google.com/store/apps/details?id=th.go.immigration.thim" target="_blank" rel="noopener">📱 THIM-App</a>
+      </div>
+      <p class="muted">Wechselst du die App, sperren sich deine Dokumente sofort. Nur diese Felder bleiben 5 Minuten sichtbar, damit du nicht jedes Mal die PIN brauchst. Kopierte Angaben können im Verlauf deiner Tastatur stehen bleiben.</p>
+      <h3>Danach</h3>
+      <p class="muted">Bestätigung als PDF oder Screenshot sichern und hier ablegen. „Check-in“ teilt sie dann mit Pass und Einreisestempel.</p>
+      <div class="leiste"><button id="tdacAblegen">📲 TDAC-Bestätigung ablegen</button><button class="secondary" id="einZu">Fertig</button></div>
+    </div>
+  </div>
+
   <div id="offen" hidden>
     <div class="leiste">
       <label class="btn" for="foto">📷 Foto aufnehmen</label>
@@ -111,6 +169,7 @@ button.secondary,label.btn.secondary{background:#fff;color:var(--teal-dark);bord
       <input id="neuTitel" placeholder="z. B. Einreise 12.11.2026 Udon">
       <div class="leiste"><button id="neuSpeichern">Verschlüsselt speichern</button><button class="secondary" id="neuAbbruch">Abbrechen</button></div>
     </div>
+    <button id="einAuf" style="width:100%">🛬 Einreise vorbereiten (TDAC / THIM)</button>
     <div class="leiste">
       <button id="checkin">🏨 Check-in: Pass + Einreise teilen</button>
       <button class="secondary" id="sperren">🔒 Sperren</button>
@@ -136,6 +195,7 @@ button.secondary,label.btn.secondary{background:#fff;color:var(--teal-dark);bord
   <div class="fuss"><button id="vollTeilen">📤 Teilen</button><button class="secondary" id="vollLaden">⬇ Speichern</button><button class="secondary" id="vollLoeschen">🗑</button></div>
 </div>
 
+<p class="muted" style="text-align:center">Tresor Version 1.1 · 02.01.2027</p>
 </main></div>
 <script src="../shared/config.js"></script><script src="../shared/shared.js"></script>
 <script>
@@ -235,9 +295,9 @@ let zielTyp=null;
 function tab(t){
   $('t-liste').setAttribute('aria-pressed',t==='liste');$('t-tresor').setAttribute('aria-pressed',t==='tresor');
   $('s-liste').hidden=t!=='liste';$('s-tresor').hidden=t!=='tresor';
-  if(t==='tresor'&&schluessel&&zielTyp){const d=doks.find(x=>x.typ===zielTyp);if(d)zeige(d);else{$('neuTyp').value=zielTyp;$('foto').click()}zielTyp=null}
+  if(t==='tresor'&&schluessel&&zielTyp){const d=doks.find(x=>x.typ===zielTyp);if(d)zeige(d);else{$('neuTyp').value=zielTyp;$(zielTyp==='tdac'?'datei':'foto').click()}zielTyp=null}
 }
-$('t-liste').onclick=()=>tab('liste');$('t-tresor').onclick=()=>tab('tresor');
+$('t-liste').onclick=()=>{if(einOffen)einSchliessen();tab('liste')};$('t-tresor').onclick=()=>tab('tresor');
 
 /* ================= SPEICHER (IndexedDB) ================= */
 const DB='luxfox-tresor',ST='doks',META='meta';
@@ -269,7 +329,7 @@ function falsch(){$('pinPunkte').classList.remove('falsch');void $('pinPunkte').
 const ZIFFERN=['1','2','3','4','5','6','7','8','9','','0','⌫'];
 $('tasten').innerHTML=ZIFFERN.map(z=>'<button '+(z?'':'class="leer" tabindex="-1"')+' data-z="'+z+'" aria-label="'+(z==='⌫'?'Löschen':z)+'">'+z+'</button>').join('');
 $('tasten').onclick=e=>{const z=e.target.dataset&&e.target.dataset.z;if(z===undefined||z==='')return;taste(z)};
-addEventListener('keydown',e=>{if($('s-tresor').hidden||schluessel)return;if(/^\d$/.test(e.key))taste(e.key);else if(e.key==='Backspace')taste('⌫')});
+addEventListener('keydown',e=>{if($('s-tresor').hidden||schluessel||einOffen)return;if(/^\d$/.test(e.key))taste(e.key);else if(e.key==='Backspace')taste('⌫')});
 async function taste(z){
   if(z==='⌫'){eingabe=eingabe.slice(0,-1);punkte();return}
   if(eingabe.length>=6)return;eingabe+=z;punkte();
@@ -309,8 +369,8 @@ async function ladeDoks(){
 }
 function url(d){return URL.createObjectURL(new Blob([d.bytes],{type:d.mime}))}
 function zeichneDoks(){
-  $('leer').hidden=doks.length>0;
-  $('doks').innerHTML=doks.map((d,i)=>'<button class="dok" data-i="'+i+'"><div class="bild">'+(d.mime.startsWith('image/')?'<img alt="" src="'+url(d)+'">':(TYPEN[d.typ]||TYPEN.sonstiges).i)+'</div><div class="t">'+(TYPEN[d.typ]||TYPEN.sonstiges).n+'<small>'+(d.titel||new Date(d.zeit).toLocaleDateString('de-DE'))+'</small></div></button>').join('');
+  $('leer').hidden=doks.some(d=>d.typ!=='daten');
+  $('doks').innerHTML=doks.map((d,i)=>d.typ==='daten'?'':'<button class="dok" data-i="'+i+'"><div class="bild">'+(d.mime.startsWith('image/')?'<img alt="" src="'+url(d)+'">':(TYPEN[d.typ]||TYPEN.sonstiges).i)+'</div><div class="t">'+(TYPEN[d.typ]||TYPEN.sonstiges).n+'<small>'+(d.titel||new Date(d.zeit).toLocaleDateString('de-DE'))+'</small></div></button>').join('');
   $('doks').querySelectorAll('.dok').forEach(b=>b.onclick=()=>zeige(doks[+b.dataset.i]));
   zeigeVisa();
 }
@@ -319,15 +379,30 @@ async function oeffne(){
   const q=new URLSearchParams(location.search);
   if(q.get('zeige')){const d=doks.find(x=>x.typ===q.get('zeige'));if(d)zeige(d)}
   if(q.get('teile')==='checkin') teileCheckin();
-  if(zielTyp)tab('tresor');
+  if(neuDatei)$('neuKarte').hidden=false; // Auswahl überlebt eine Sperre
+  if(nachPin){const n=nachPin;nachPin=null;if(n==='einreise')einOeffnen();else tdacWaehlen()}
+  else if(zielTyp)tab('tresor');
 }
 function sperre(){
+  clearTimeout(einTimer);einOffen=false;$('einreise').hidden=true;$('einFelder').innerHTML='';$('einHinweise').innerHTML='';
   schluessel=null;doks=[];tresorTypen=new Set();$('doks').innerHTML='';$('voll').hidden=true;$('vollInhalt').innerHTML='';
   $('offen').hidden=true;$('pinKarte').hidden=false;$('neuKarte').hidden=true;zustand();zeigeVisa();
 }
 function weckeSperre(){clearTimeout(sperrTimer);sperrTimer=setTimeout(sperre,3*60*1000)}
 ['click','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{if(schluessel)weckeSperre()},{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&schluessel&&!teiltGerade)sperre()});
+let wegSeit=0,waehlt=false;   // waehlt: Kamera/Dateiauswahl ist offen und verdeckt die Seite
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    wegSeit=Date.now();
+    if(einOffen){einParken();return}
+    if(schluessel&&!teiltGerade&&!waehlt)sperre();
+  }else{
+    // Timer können im Hintergrund stehen bleiben, darum hier nachrechnen
+    if(einOffen&&!schluessel&&Date.now()-wegSeit>EIN_MS)sperre();
+    else if(schluessel&&Date.now()-wegSeit>3*60*1000)sperre();
+    setTimeout(()=>waehlt=false,1000);
+  }
+});
 $('sperren').onclick=sperre;
 
 /* Neues Dokument */
@@ -340,7 +415,7 @@ async function verkleinere(file){
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.88));return{bytes:await b.arrayBuffer(),mime:'image/jpeg'};
 }
 function waehle(e){const f=e.target.files[0];e.target.value='';if(!f)return;neuDatei=f;$('neuKarte').hidden=false;$('neuTitel').value='';$('neuKarte').scrollIntoView({behavior:'smooth'})}
-$('foto').onchange=waehle;$('datei').onchange=waehle;
+['foto','datei'].forEach(i=>{$(i).onchange=waehle;$(i).addEventListener('click',()=>{waehlt=true});$(i).addEventListener('cancel',()=>{waehlt=false})});
 $('neuAbbruch').onclick=()=>{neuDatei=null;$('neuKarte').hidden=true};
 $('neuSpeichern').onclick=async()=>{
   if(!neuDatei||!schluessel)return;
@@ -382,6 +457,87 @@ function teileCheckin(){
 }
 $('checkin').onclick=teileCheckin;
 
+/* ================= EINREISE VORBEREITEN ================= */
+const EIN_ID='einreise-daten',EIN_MS=5*60*1000;
+const FELDER=[
+  ['nachname','Nachname (Family name)','wie in der maschinenlesbaren Zeile unten im Pass','text',1],
+  ['vorname','Vorname (First name)','','text',1],
+  ['passnr','Passnummer (Passport no.)','','text',1],
+  ['nation','Staatsangehörigkeit (Nationality)','im Formular oft GERMAN','text',1],
+  ['geburt','Geburtsdatum (Date of birth)','','date'],
+  ['passbis','Pass gültig bis (Expiry date)','','date'],
+  ['beruf','Beruf (Occupation)','auf Englisch, z. B. RETIRED','text',1],
+  ['wohnland','Wohnsitzland (Country of residence)','','text',1],
+  ['telefon','Telefon','mit Ländervorwahl','tel'],
+  ['mail','E-Mail','dorthin kommt die Bestätigung','email'],
+  ['visum','Visumnummer (Visa no.)','leer lassen, wenn visafrei','text',1],
+  ['ankunft','Ankunft in Thailand (Arrival date)','','date'],
+  ['von','Abflug- bzw. Einreiseland (Country boarded)','','text',1],
+  ['flug','Flug- oder Fahrzeugnummer','','text',1],
+  ['abreise','Abreise (Departure date)','falls bekannt','date'],
+  ['adresse','Adresse in Thailand','Hausnummer, Moo, Straße','text'],
+  ['tambon','Unterbezirk (Sub-district / Tambon)','','text'],
+  ['amphoe','Bezirk (District / Amphoe)','','text'],
+  ['provinz','Provinz (Province)','','text'],
+  ['plz','Postleitzahl (Post code)','','text'],
+  ['laender','Länder der letzten 14 Tage vor Ankunft','','text']
+];
+let einOffen=false,einTimer=null,einSpeicherTimer=null,einGeaendert=false,einReihe=Promise.resolve(),nachPin=null;
+function einWerte(){const w={};FELDER.forEach(([k])=>{const e=$('ein-'+k);if(e)w[k]=e.value.trim()});w.datFormat=$('datFormat').value;return w}
+function datText(v){const [j,m,t]=v.split('-');return $('datFormat').value==='tmj'?t+'/'+m+'/'+j:j+'/'+m+'/'+t}
+function einOeffnen(){
+  tab('tresor');const d=doks.find(x=>x.id===EIN_ID),w=(d&&d.felder)||{};
+  $('einFelder').innerHTML=FELDER.map(([k,n,h,t,gross])=>'<div class="feld"><label for="ein-'+k+'">'+n+'</label><input id="ein-'+k+'" type="'+t+'" autocomplete="off"'+(gross?' autocapitalize="characters" spellcheck="false"':'')+'><button class="secondary" data-k="'+k+'" aria-label="'+n+' kopieren">Kopieren</button>'+(h?'<small>'+h+'</small>':'')+'</div>').join('');
+  FELDER.forEach(([k])=>{$('ein-'+k).value=w[k]||''});$('datFormat').value=w.datFormat||'jmt';
+  $('einStatus').textContent='';einOffen=true;einGeaendert=false;$('offen').hidden=true;$('einreise').hidden=false;einPruefe();scrollTo(0,0);
+}
+function einPruefe(){
+  const w=einWerte(),m=[],tag=v=>new Date(v+'T12:00:00'),de=d=>d.toLocaleDateString('de-DE');
+  if(w.ankunft){const a=tag(w.ankunft),f=new Date(a);f.setDate(f.getDate()-3);const heute=new Date();heute.setHours(12,0,0,0);
+    if(a<heute)m.push('Die Ankunft liegt in der Vergangenheit. Bitte neu eintragen.');
+    else m.push(f>heute?'TDAC frühestens ab <b>'+de(f)+'</b> ausfüllen (3 Tage vor Ankunft).':'Du kannst die TDAC <b>jetzt</b> ausfüllen.');
+    if(w.passbis){const g=new Date(a);g.setMonth(g.getMonth()+6);if(tag(w.passbis)<g)m.push('⚠️ Dein Pass ist bei Ankunft <b>keine 6 Monate</b> mehr gültig.')}
+    if(w.abreise&&tag(w.abreise)<a)m.push('⚠️ Die Abreise liegt vor der Ankunft.')}
+  $('einHinweise').innerHTML=m.length?'<div class="note">'+m.join('<br>')+'</div>':'';
+}
+function einSpeichern(){
+  clearTimeout(einSpeicherTimer);if(!einGeaendert||!schluessel)return einReihe;
+  einGeaendert=false;const k=schluessel,felder=einWerte(),kopf={typ:'daten',felder,mime:'application/json',name:'einreise',zeit:Date.now()};
+  const i=doks.findIndex(x=>x.id===EIN_ID),neu={id:EIN_ID,...kopf,bytes:new ArrayBuffer(0)};if(i<0)doks.push(neu);else doks[i]=neu;
+  // nacheinander schreiben, damit nie ein älterer Stand gewinnt
+  einReihe=einReihe.then(async()=>{const p=await verschl(k,packe(kopf,new ArrayBuffer(0)));await rohSet({id:EIN_ID,iv:p.iv,ct:p.ct});if(einOffen)$('einStatus').textContent='✓ Verschlüsselt gespeichert'})
+    .catch(()=>{einGeaendert=true;$('einStatus').textContent='⚠️ Konnte nicht gespeichert werden.'});
+  return einReihe;
+}
+function einEingabe(){einGeaendert=true;einPruefe();clearTimeout(einSpeicherTimer);einSpeicherTimer=setTimeout(einSpeichern,400)}
+$('einFelder').addEventListener('input',einEingabe);$('datFormat').addEventListener('change',()=>{if(schluessel)einEingabe()});
+$('einFelder').addEventListener('click',async e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const f=FELDER.find(x=>x[0]===k),el=$('ein-'+k),b=e.target;let v=el.value.trim();
+  if(!v){el.focus();return}
+  if(f[3]==='date')v=datText(v);else if(f[4])v=v.toUpperCase();
+  try{await navigator.clipboard.writeText(v);b.textContent='✓ Kopiert'}catch(x){el.select&&el.select();b.textContent='Bitte markieren'}
+  setTimeout(()=>{b.textContent='Kopieren'},1500);
+});
+// App gewechselt: Dokumente und Schlüssel weg, nur die Felder bleiben kurz stehen
+function einParken(){
+  einSpeichern();schluessel=null;doks=[];tresorTypen=new Set();$('doks').innerHTML='';clearTimeout(sperrTimer);
+  $('einFelder').querySelectorAll('input').forEach(i=>i.readOnly=true);
+  $('einStatus').textContent='🔒 Dokumente gesperrt. Kopieren geht weiter, zum Ändern auf „Fertig“ tippen und PIN eingeben.';
+  clearTimeout(einTimer);einTimer=setTimeout(sperre,EIN_MS);
+}
+async function einSchliessen(){
+  if(!schluessel){sperre();return}
+  await einSpeichern();if(!schluessel)return;
+  einOffen=false;$('einreise').hidden=true;$('einFelder').innerHTML='';$('offen').hidden=false;zeichneDoks();
+}
+function einStart(){if(schluessel)einOeffnen();else{nachPin='einreise';tab('tresor')}}
+function tdacWaehlen(){$('neuTyp').value='tdac';$('datei').click()}
+$('einAuf').onclick=einStart;$('uspEinreise').onclick=()=>{einStart();scrollTo(0,0)};$('einZu').onclick=einSchliessen;
+$('tdacAblegen').onclick=async()=>{
+  if(schluessel){await einSchliessen();if(schluessel)tdacWaehlen()}
+  else{nachPin='tdac';sperre();scrollTo(0,0)}
+};
+
 /* Sicherung (bleibt verschlüsselt, nur mit PIN lesbar) */
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function b64gross(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
@@ -418,6 +574,7 @@ async function neuVerschluesseln(pin){
 if(!window.crypto||!crypto.subtle){$('schutzText').textContent='Dieser Browser kann nicht sicher verschlüsseln. Bitte Chrome oder Safari aktuell verwenden.';$('tasten').hidden=true}
 zustand();zeigeVisa();
 const q=new URLSearchParams(location.search);if(q.get('zeige')||q.get('teile'))tab('tresor');
+if(q.get('einreise'))einStart();
 if(location.hash==='#tresor')tab('tresor');
 try{injectFooter()}catch(e){}
 </script>
